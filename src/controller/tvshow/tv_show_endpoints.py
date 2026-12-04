@@ -27,9 +27,10 @@ router = APIRouter(tags=["TV Show"])
 
 
 @router.get("/api/episodes/{epsiode_id}/thumbnail")
-def get_episode_image(epsiode_id: int,
-    size: Annotated[str, Query(regex="^(original|small|medium|large)$")] = "original"
-    ) -> StreamingResponse:
+def get_episode_image(
+    epsiode_id: int,
+    size: Annotated[str, Query(pattern="^(original|small|medium|large)$")] = "original",
+) -> StreamingResponse:
     """
     Get a specific image for a South Park episode by episode ID and image ID.
 
@@ -49,6 +50,8 @@ def get_episode_image(epsiode_id: int,
 
     """
     return get_episode_images_by_id_(epsiode_id, id, size)
+
+
 @router.get("/api/episodes")
 def show_episode_list(
     response: Response, request: Request, search: str = "", limit: int = 0
