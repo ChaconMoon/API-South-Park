@@ -2,6 +2,7 @@
 __pycache__
 data/pgadmin_data
 data/postgres_data
+data/backups/
 .env
 *.pyc
 
