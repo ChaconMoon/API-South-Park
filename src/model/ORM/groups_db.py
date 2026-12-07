@@ -8,7 +8,7 @@ from sqlalchemy import Column, Integer, Text
 from sqlalchemy.orm import relationship
 
 from src.controller.database_base import Base
-from src.controller.database_connection import get_character_group_table
+from src.model.ORM.characters_group_table import characters_group_table
 
 
 class GroupDB(Base):
@@ -28,5 +28,5 @@ class GroupDB(Base):
     image = Column(Text)
 
     characters = relationship(
-        "CharacterDB", secondary=get_character_group_table(), back_populates="groups"
+        "CharacterDB", secondary=characters_group_table, back_populates="groups"
     )

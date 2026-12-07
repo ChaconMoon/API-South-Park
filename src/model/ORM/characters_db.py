@@ -11,7 +11,7 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 
 from src.controller.database_base import Base
-from src.controller.database_connection import get_character_group_table
+from src.model.ORM.characters_group_table import characters_group_table
 
 if TYPE_CHECKING:
     from src.model.ORM.alter_ego_db import AlterEgoDB  # noqa: F401
@@ -54,5 +54,5 @@ class CharacterDB(Base):
     debut = relationship("EpisodeDB", back_populates="debut_characters")
     alteregos = relationship("AlterEgoDB", back_populates="character")
     groups = relationship(
-        "GroupDB", secondary=get_character_group_table(), back_populates="characters"
+        "GroupDB", secondary=characters_group_table, back_populates="characters"
     )

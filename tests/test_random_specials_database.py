@@ -6,15 +6,11 @@ This Module define the tests to the responses in special databse.
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_specials_database_correct():
+@pytest.mark.integration
+def test_specials_database_correct(client):
     """Test A Correct Response in Random Special Endpoint."""
     fake_response = {
         "special": {
@@ -31,11 +27,12 @@ def test_specials_database_correct():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/specials/random")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_specials_object_not_found():
+@pytest.mark.integration
+def test_specials_object_not_found(client):
     """Test A Not Found Response in Random Special Endpoint."""
     fake_response = {"error": "Special not found", "status": "Not Found"}
     with patch(
@@ -43,11 +40,12 @@ def test_specials_object_not_found():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/specials/random")
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_specials_database_not_available():
+@pytest.mark.integration
+def test_specials_database_not_available(client):
     """Test A Not Available Response in Random Special Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -58,5 +56,5 @@ def test_specials_database_not_available():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/specials/random")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response

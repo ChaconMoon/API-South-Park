@@ -57,9 +57,18 @@ ignore = [
   "TD003",
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "-m 'not e2e' --strict-markers -ra"
+markers = [
+    "unit: Fast isolated unit tests (no database or network).",
+    "integration: Tests combining endpoints, controllers, and mocked DB sessions.",
+    "e2e: End-to-end tests requiring a live API server and database.",
+]
 
 [tool.poetry]
 packages = [

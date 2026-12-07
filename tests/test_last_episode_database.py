@@ -6,14 +6,11 @@ This Module define the tests to the responses in episode databse.
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_last_episode_database_correct():
+@pytest.mark.integration
+def test_last_episode_database_correct(client):
     """Test A Correct Response in Last Episode Endpoint."""
     fake_response = {
         "episode": {
@@ -34,11 +31,12 @@ def test_last_episode_database_correct():
     ) as databse_response:
         databse_response.return_value = fake_response
         response = client.get("/api/lastepisode/")
-        if response.status_code != 200:
-            raise ValueError("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_last_episode_object_not_found():
+@pytest.mark.integration
+def test_last_episode_object_not_found(client):
     """Test A Not Found Response in Last Episode Endpoint."""
     fake_response = {"error": "Episode not found", "status": "Not Found"}
     with patch(
@@ -46,11 +44,12 @@ def test_last_episode_object_not_found():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/lastepisode/")
-        if response.status_code != 404:
-            raise ValueError("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_last_episode_database_not_available():
+@pytest.mark.integration
+def test_last_episode_database_not_available(client):
     """Test A Not Available Response in Last Episode Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -61,5 +60,5 @@ def test_last_episode_database_not_available():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/lastepisode/")
-        if response.status_code != 500:
-            raise ValueError("Expected Internal Server Error Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response

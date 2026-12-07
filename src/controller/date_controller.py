@@ -29,7 +29,7 @@ def get_today_birthday() -> str:
     """
     actual_date = datetime.now()
     month = actual_date.strftime("%B")
-    day = actual_date.strftime("%d")
+    day = str(actual_date.day)
 
     match day:
         case day if day in ["1", "21", "31"]:
@@ -79,10 +79,11 @@ def get_today_birthday_character(base_url: str = "") -> dict:
             }
 
     """
+    session = None
     try:
+        session = database_connection.get_database_session()
         birthay_characters_list = (
-            database_connection.get_database_session()
-            .query(CharacterDB)
+            session.query(CharacterDB)
             .filter(CharacterDB.birthday == get_today_birthday())
             .all()
         )
@@ -105,3 +106,6 @@ def get_today_birthday_character(base_url: str = "") -> dict:
     except Exception as e:
         logging.error(e)
         return {"error": str(e), "status": "failed"}
+    finally:
+        if session is not None:
+            session.close()

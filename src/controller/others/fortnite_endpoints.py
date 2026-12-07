@@ -93,7 +93,7 @@ def show_fortnite_items_list(
 @router.get("/api/fortnite/items/{item_id}/image")
 def return_fornite_item(
     item_id: str,
-    size: Annotated[str, Query(regex="^(original|small|medium|large)$")] = "original",
+    size: Annotated[str, Query(pattern="^(original|small|medium|large)$")] = "original",
 ) -> StreamingResponse:
     """
     Docstring for return_fornite_item.
@@ -101,7 +101,7 @@ def return_fornite_item(
     :param item_id: Description
     :type item_id: str
     :param size: Description
-    :type size: Annotated[str, Query(regex="^(original|small|medium|large)$")]
+    :type size: Annotated[str, Query(pattern="^(original|small|medium|large)$")]
     :return: Description
     :rtype: StreamingResponse
     """
@@ -161,7 +161,7 @@ def get_fortnite_cosmetic_image(
     cosmetic_id: int,
     request: Request,
     response: Response,
-    size: Annotated[str, Query(regex="^(original|small|medium|large)$")] = "original",
+    size: Annotated[str, Query(pattern="^(original|small|medium|large)$")] = "original",
 ) -> StreamingResponse:
     """
     Docstring for get_fortnite_cosmetic_image.
@@ -173,7 +173,7 @@ def get_fortnite_cosmetic_image(
     :param response: Description
     :type response: Response
     :param size: Description
-    :type size: Annotated[str, Query(regex="^(original|small|medium|large)$")]
+    :type size: Annotated[str, Query(pattern="^(original|small|medium|large)$")]
     :return: Description
     :rtype: StreamingResponse
     """

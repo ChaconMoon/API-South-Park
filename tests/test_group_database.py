@@ -7,15 +7,11 @@ This Module define the tests to the responses in group databse.
 import logging
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_group_database_correct():
+@pytest.mark.integration
+def test_group_database_correct(client):
     """Test A Correct Response in Group Endpoint."""
     fake_response = {
         "group": {
@@ -49,11 +45,12 @@ def test_group_database_correct():
         database_response.return_value = fake_response
         response = client.get("/api/groups/1")
         logging.info(response)
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_group_object_not_found():
+@pytest.mark.integration
+def test_group_object_not_found(client):
     """Test A Not Found Response in Group Endpoint."""
     fake_response = {"error": "Group not found", "status": "Not Found"}
     with patch(
@@ -62,11 +59,12 @@ def test_group_object_not_found():
         database_response.return_value = fake_response
         response = client.get("/api/groups/1")
         logging.info(response)
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_group_database_not_available():
+@pytest.mark.integration
+def test_group_database_not_available(client):
     """Test A Not Available Response in Group Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -78,5 +76,5 @@ def test_group_database_not_available():
         database_response.return_value = fake_response
         response = client.get("/api/groups/1")
         logging.info(response.content)
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response
