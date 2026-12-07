@@ -169,7 +169,7 @@ def get_character_by_id(
         character_count = session.query(CharacterDB).count()
         return character.toJSON(metadata, character_count)
     except TypeError as e:
-        return {"error": str(e), "status": "Character Not Found"}
+        return {"error": str(e), "status": "Not Found"}
     except OperationalError as e:
         return {"error": str(e), "status": "Database Not Available"}
     except Exception as e:
@@ -234,6 +234,7 @@ def get_random_character(exclude_famous_guests: bool = False, base_url: str = ""
         dict: JSON response with character data or error
 
     """
+    session = None
     try:
         session = database_connection.get_database_session()
         query = session.query(CharacterDB)
@@ -246,11 +247,16 @@ def get_random_character(exclude_famous_guests: bool = False, base_url: str = ""
         if character_db is None:
             return {
                 "error": "No character found matching the criteria.",
-                "status": "failed",
+                "status": "Not Found",
             }
 
         character = Character(character_db, base_url)
         return character.toJSON()
+    except OperationalError as e:
+        return {"error": str(e), "status": "Database Not Available"}
     except Exception as e:
         logging.error(e)
         return {"error": str(e), "status": "failed"}
+    finally:
+        if session is not None:
+            session.close()

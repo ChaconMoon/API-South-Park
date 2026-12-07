@@ -9,15 +9,14 @@ implements connection pooling and retry logic for improved reliability.
 import os
 
 from dotenv import load_dotenv
-from sqlalchemy import Table, create_engine
+from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from src.controller.database_base import Base
+from src.model.ORM.characters_group_table import characters_group_table
 
 # Global connection variables
 _connection = None
 _localSesion = None
-character_group = None
 
 
 def get_database_connection():
@@ -38,7 +37,7 @@ def get_database_connection():
         pool_timeout: Maximum time to wait for connection
 
     """
-    global _connection, _localSesion, character_group
+    global _connection, _localSesion
     load_dotenv()
 
     if _connection:
@@ -52,29 +51,19 @@ def get_database_connection():
         pool_pre_ping=True,
         pool_timeout=30,
     )
-    character_group = Table(
-        "characters_group",
-        Base.metadata,
-        autoload_with=_connection,  # lee la estructura existente de PostgreSQL
-    )
-
     _localSesion = sessionmaker(autocommit=False, autoflush=False, bind=_connection)
     return _connection
 
 
 def get_character_group_table():
     """
-    Devuelve el objeto Table de SQLAlchemy para 'character_group'.
-
-    Inicializa la conexión a la base de datos si es necesario.
+    Return the SQLAlchemy Table object for 'characters_group'.
 
     Returns:
-        SQLAlchemy Table: Objeto que representa la tabla 'character_group'.
+        SQLAlchemy Table: Table object representing 'characters_group'.
 
     """
-    if character_group is None:
-        get_database_connection()
-    return character_group
+    return characters_group_table
 
 
 def get_database_session():
