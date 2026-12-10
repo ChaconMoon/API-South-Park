@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from src.model.ORM.episode_db import EpisodeDB  # noqa: F401
     from src.model.ORM.families_db import FamilyDB  # noqa: F401
     from src.model.ORM.groups_db import GroupDB  # noqa: F401
+    from src.model.ORM.kenny_death_db import KennyDeathDB  # noqa: F401
 
 
 class CharacterDB(Base):
@@ -56,3 +57,4 @@ class CharacterDB(Base):
     groups = relationship(
         "GroupDB", secondary=characters_group_table, back_populates="characters"
     )
+    kenny_deaths = relationship("KennyDeathDB", back_populates="killer_ref")

@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 1Vt7yZulHsdc0cU24btMX2Fh9ehTKAMaBv8BsnWz91eFgnGqBTPwbebj9Jnscdv
+\restrict o8bWAEMr47tKbVr3KhMMnntdCRRUXJv1ha8ellD4X4fNhYGuGyPYyIMxjDLA4su
 
 -- Dumped from database version 15.15 (Debian 15.15-1.pgdg13+1)
 -- Dumped by pg_dump version 15.15 (Debian 15.15-1.pgdg13+1)
@@ -18,12 +18,68 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+ALTER TABLE IF EXISTS ONLY public.alter_ego DROP CONSTRAINT IF EXISTS original_character_fkey;
+ALTER TABLE IF EXISTS ONLY public.kenny_deaths DROP CONSTRAINT IF EXISTS killer;
+ALTER TABLE IF EXISTS ONLY public.characters_group DROP CONSTRAINT IF EXISTS fk_group;
+ALTER TABLE IF EXISTS ONLY public.characters_group DROP CONSTRAINT IF EXISTS fk_character;
+ALTER TABLE IF EXISTS ONLY public.album_songs DROP CONSTRAINT IF EXISTS fk_album;
+ALTER TABLE IF EXISTS ONLY public.characters DROP CONSTRAINT IF EXISTS family_fkey;
+ALTER TABLE IF EXISTS ONLY public.characters DROP CONSTRAINT IF EXISTS episode_debut_fkey;
+ALTER TABLE IF EXISTS ONLY public.butters_punishments DROP CONSTRAINT IF EXISTS "episode of pusisment";
+ALTER TABLE IF EXISTS ONLY public.kenny_deaths DROP CONSTRAINT IF EXISTS episode;
+ALTER TABLE IF EXISTS ONLY public.fortnite_cosmetics DROP CONSTRAINT IF EXISTS cosmetic_type;
+ALTER TABLE IF EXISTS ONLY public.fortnite_cosmetics DROP CONSTRAINT IF EXISTS cosmetic_rarities;
+ALTER TABLE IF EXISTS ONLY public.specials DROP CONSTRAINT IF EXISTS specials_pkey;
+ALTER TABLE IF EXISTS ONLY public.album_songs DROP CONSTRAINT IF EXISTS id;
+ALTER TABLE IF EXISTS ONLY public.groups DROP CONSTRAINT IF EXISTS groups_pkey;
+ALTER TABLE IF EXISTS ONLY public.games DROP CONSTRAINT IF EXISTS games_pkey;
+ALTER TABLE IF EXISTS ONLY public.fortnite_items DROP CONSTRAINT IF EXISTS fortnite_items_pkey;
+ALTER TABLE IF EXISTS ONLY public.fortnite_cosmetics DROP CONSTRAINT IF EXISTS fortnite_cosmetics_pkey;
+ALTER TABLE IF EXISTS ONLY public.fortnite_cosmetic_types DROP CONSTRAINT IF EXISTS fortnite_cosmetic_types_pkey;
+ALTER TABLE IF EXISTS ONLY public.fortnite_cosmetic_rarities DROP CONSTRAINT IF EXISTS fortnite_cosmetic_rarities_pkey;
+ALTER TABLE IF EXISTS ONLY public.families DROP CONSTRAINT IF EXISTS family_pkey;
+ALTER TABLE IF EXISTS ONLY public.episodes DROP CONSTRAINT IF EXISTS episodes_pkey;
+ALTER TABLE IF EXISTS ONLY public.chinpokomon DROP CONSTRAINT IF EXISTS chinpokomon_pkey;
+ALTER TABLE IF EXISTS ONLY public.characters DROP CONSTRAINT IF EXISTS characters_pkey;
+ALTER TABLE IF EXISTS ONLY public.characters_group DROP CONSTRAINT IF EXISTS characters_group_pkey;
+ALTER TABLE IF EXISTS ONLY public.butters_punishments DROP CONSTRAINT IF EXISTS butters_punisments_pkey;
+ALTER TABLE IF EXISTS ONLY public.alter_ego DROP CONSTRAINT IF EXISTS alter_ego_pkey;
+ALTER TABLE IF EXISTS ONLY public.albums DROP CONSTRAINT IF EXISTS albums_pkey;
+ALTER TABLE IF EXISTS ONLY public.kenny_deaths DROP CONSTRAINT IF EXISTS "PRIMARY_KEY";
+ALTER TABLE IF EXISTS public.games ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.families ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.episodes ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.albums ALTER COLUMN id DROP DEFAULT;
+ALTER TABLE IF EXISTS public.album_songs ALTER COLUMN id DROP DEFAULT;
+DROP TABLE IF EXISTS public.specials;
+DROP TABLE IF EXISTS public.kenny_deaths;
+DROP TABLE IF EXISTS public.groups;
+DROP SEQUENCE IF EXISTS public.games_id_seq;
+DROP TABLE IF EXISTS public.games;
+DROP TABLE IF EXISTS public.fortnite_items;
+DROP TABLE IF EXISTS public.fortnite_cosmetics;
+DROP TABLE IF EXISTS public.fortnite_cosmetic_types;
+DROP TABLE IF EXISTS public.fortnite_cosmetic_rarities;
+DROP SEQUENCE IF EXISTS public.family_id_seq;
+DROP TABLE IF EXISTS public.families;
+DROP SEQUENCE IF EXISTS public.episodes_id_seq;
+DROP TABLE IF EXISTS public.episodes;
+DROP TABLE IF EXISTS public.chinpokomon;
+DROP SEQUENCE IF EXISTS public.characters_id_seq;
+DROP TABLE IF EXISTS public.characters_group;
+DROP TABLE IF EXISTS public.characters;
+DROP TABLE IF EXISTS public.butters_punishments;
+DROP TABLE IF EXISTS public.alter_ego;
+DROP SEQUENCE IF EXISTS public.albums_id_seq;
+DROP TABLE IF EXISTS public.albums;
+DROP SEQUENCE IF EXISTS public.album_songs_id_seq;
+DROP TABLE IF EXISTS public.album_songs;
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
 
 --
--- Name: album_songs; Type: TABLE; Schema: public; Owner: southpark
+-- Name: album_songs; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.album_songs (
@@ -35,10 +91,8 @@ CREATE TABLE public.album_songs (
 );
 
 
-ALTER TABLE public.album_songs OWNER TO southpark;
-
 --
--- Name: album_songs_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: album_songs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.album_songs_id_seq
@@ -50,17 +104,15 @@ CREATE SEQUENCE public.album_songs_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.album_songs_id_seq OWNER TO southpark;
-
 --
--- Name: album_songs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: album_songs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.album_songs_id_seq OWNED BY public.album_songs.id;
 
 
 --
--- Name: albums; Type: TABLE; Schema: public; Owner: southpark
+-- Name: albums; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.albums (
@@ -73,10 +125,8 @@ CREATE TABLE public.albums (
 );
 
 
-ALTER TABLE public.albums OWNER TO southpark;
-
 --
--- Name: albums_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: albums_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.albums_id_seq
@@ -88,17 +138,15 @@ CREATE SEQUENCE public.albums_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.albums_id_seq OWNER TO southpark;
-
 --
--- Name: albums_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: albums_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.albums_id_seq OWNED BY public.albums.id;
 
 
 --
--- Name: alter_ego; Type: TABLE; Schema: public; Owner: southpark
+-- Name: alter_ego; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.alter_ego (
@@ -109,10 +157,8 @@ CREATE TABLE public.alter_ego (
 );
 
 
-ALTER TABLE public.alter_ego OWNER TO southpark;
-
 --
--- Name: butters_punishments; Type: TABLE; Schema: public; Owner: southpark
+-- Name: butters_punishments; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.butters_punishments (
@@ -122,10 +168,8 @@ CREATE TABLE public.butters_punishments (
 );
 
 
-ALTER TABLE public.butters_punishments OWNER TO southpark;
-
 --
--- Name: characters; Type: TABLE; Schema: public; Owner: southpark
+-- Name: characters; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.characters (
@@ -141,10 +185,8 @@ CREATE TABLE public.characters (
 );
 
 
-ALTER TABLE public.characters OWNER TO southpark;
-
 --
--- Name: characters_group; Type: TABLE; Schema: public; Owner: southpark
+-- Name: characters_group; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.characters_group (
@@ -153,10 +195,8 @@ CREATE TABLE public.characters_group (
 );
 
 
-ALTER TABLE public.characters_group OWNER TO southpark;
-
 --
--- Name: characters_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: characters_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.characters_id_seq
@@ -168,17 +208,15 @@ CREATE SEQUENCE public.characters_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.characters_id_seq OWNER TO southpark;
-
 --
--- Name: characters_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: characters_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.characters_id_seq OWNED BY public.characters.id;
 
 
 --
--- Name: chinpokomon; Type: TABLE; Schema: public; Owner: southpark
+-- Name: chinpokomon; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.chinpokomon (
@@ -188,10 +226,8 @@ CREATE TABLE public.chinpokomon (
 );
 
 
-ALTER TABLE public.chinpokomon OWNER TO southpark;
-
 --
--- Name: episodes; Type: TABLE; Schema: public; Owner: southpark
+-- Name: episodes; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.episodes (
@@ -209,10 +245,8 @@ CREATE TABLE public.episodes (
 );
 
 
-ALTER TABLE public.episodes OWNER TO southpark;
-
 --
--- Name: episodes_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: episodes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.episodes_id_seq
@@ -224,17 +258,15 @@ CREATE SEQUENCE public.episodes_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.episodes_id_seq OWNER TO southpark;
-
 --
--- Name: episodes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: episodes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.episodes_id_seq OWNED BY public.episodes.id;
 
 
 --
--- Name: families; Type: TABLE; Schema: public; Owner: southpark
+-- Name: families; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.families (
@@ -244,10 +276,8 @@ CREATE TABLE public.families (
 );
 
 
-ALTER TABLE public.families OWNER TO southpark;
-
 --
--- Name: family_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: family_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.family_id_seq
@@ -259,17 +289,15 @@ CREATE SEQUENCE public.family_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.family_id_seq OWNER TO southpark;
-
 --
--- Name: family_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: family_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.family_id_seq OWNED BY public.families.id;
 
 
 --
--- Name: fortnite_cosmetic_rarities; Type: TABLE; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetic_rarities; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.fortnite_cosmetic_rarities (
@@ -278,10 +306,8 @@ CREATE TABLE public.fortnite_cosmetic_rarities (
 );
 
 
-ALTER TABLE public.fortnite_cosmetic_rarities OWNER TO southpark;
-
 --
--- Name: fortnite_cosmetic_types; Type: TABLE; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetic_types; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.fortnite_cosmetic_types (
@@ -290,10 +316,8 @@ CREATE TABLE public.fortnite_cosmetic_types (
 );
 
 
-ALTER TABLE public.fortnite_cosmetic_types OWNER TO southpark;
-
 --
--- Name: fortnite_cosmetics; Type: TABLE; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetics; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.fortnite_cosmetics (
@@ -307,10 +331,8 @@ CREATE TABLE public.fortnite_cosmetics (
 );
 
 
-ALTER TABLE public.fortnite_cosmetics OWNER TO southpark;
-
 --
--- Name: fortnite_items; Type: TABLE; Schema: public; Owner: southpark
+-- Name: fortnite_items; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.fortnite_items (
@@ -321,10 +343,8 @@ CREATE TABLE public.fortnite_items (
 );
 
 
-ALTER TABLE public.fortnite_items OWNER TO southpark;
-
 --
--- Name: games; Type: TABLE; Schema: public; Owner: southpark
+-- Name: games; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.games (
@@ -337,10 +357,8 @@ CREATE TABLE public.games (
 );
 
 
-ALTER TABLE public.games OWNER TO southpark;
-
 --
--- Name: games_id_seq; Type: SEQUENCE; Schema: public; Owner: southpark
+-- Name: games_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
 CREATE SEQUENCE public.games_id_seq
@@ -352,17 +370,15 @@ CREATE SEQUENCE public.games_id_seq
     CACHE 1;
 
 
-ALTER TABLE public.games_id_seq OWNER TO southpark;
-
 --
--- Name: games_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: southpark
+-- Name: games_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
 ALTER SEQUENCE public.games_id_seq OWNED BY public.games.id;
 
 
 --
--- Name: groups; Type: TABLE; Schema: public; Owner: southpark
+-- Name: groups; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.groups (
@@ -372,10 +388,21 @@ CREATE TABLE public.groups (
 );
 
 
-ALTER TABLE public.groups OWNER TO southpark;
+--
+-- Name: kenny_deaths; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.kenny_deaths (
+    id integer NOT NULL,
+    episode integer NOT NULL,
+    image text NOT NULL,
+    killer integer,
+    description text
+);
+
 
 --
--- Name: specials; Type: TABLE; Schema: public; Owner: southpark
+-- Name: specials; Type: TABLE; Schema: public; Owner: -
 --
 
 CREATE TABLE public.specials (
@@ -388,45 +415,43 @@ CREATE TABLE public.specials (
 );
 
 
-ALTER TABLE public.specials OWNER TO southpark;
-
 --
--- Name: album_songs id; Type: DEFAULT; Schema: public; Owner: southpark
+-- Name: album_songs id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.album_songs ALTER COLUMN id SET DEFAULT nextval('public.album_songs_id_seq'::regclass);
 
 
 --
--- Name: albums id; Type: DEFAULT; Schema: public; Owner: southpark
+-- Name: albums id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.albums ALTER COLUMN id SET DEFAULT nextval('public.albums_id_seq'::regclass);
 
 
 --
--- Name: episodes id; Type: DEFAULT; Schema: public; Owner: southpark
+-- Name: episodes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.episodes ALTER COLUMN id SET DEFAULT nextval('public.episodes_id_seq'::regclass);
 
 
 --
--- Name: families id; Type: DEFAULT; Schema: public; Owner: southpark
+-- Name: families id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.families ALTER COLUMN id SET DEFAULT nextval('public.family_id_seq'::regclass);
 
 
 --
--- Name: games id; Type: DEFAULT; Schema: public; Owner: southpark
+-- Name: games id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.games ALTER COLUMN id SET DEFAULT nextval('public.games_id_seq'::regclass);
 
 
 --
--- Data for Name: album_songs; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: album_songs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.album_songs (id, name, album_id, lyrics, song_url) FROM stdin;
@@ -519,7 +544,7 @@ COPY public.album_songs (id, name, album_id, lyrics, song_url) FROM stdin;
 
 
 --
--- Data for Name: albums; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: albums; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.albums (id, name, release_date, album_cover, album_url, web_album_cover) FROM stdin;
@@ -533,7 +558,7 @@ COPY public.albums (id, name, release_date, album_cover, album_url, web_album_co
 
 
 --
--- Data for Name: alter_ego; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: alter_ego; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.alter_ego (id, original_character, name, images) FROM stdin;
@@ -646,7 +671,7 @@ COPY public.alter_ego (id, original_character, name, images) FROM stdin;
 
 
 --
--- Data for Name: butters_punishments; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: butters_punishments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.butters_punishments (id, episode, reason_of_punishment) FROM stdin;
@@ -675,7 +700,7 @@ COPY public.butters_punishments (id, episode, reason_of_punishment) FROM stdin;
 
 
 --
--- Data for Name: characters; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: characters; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.characters (id, name, family_id, birthday, age, religion, debut_episode, images, famous_guest) FROM stdin;
@@ -1732,7 +1757,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 
 
 --
--- Data for Name: characters_group; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: characters_group; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.characters_group (id_character, id_group) FROM stdin;
@@ -2050,7 +2075,7 @@ COPY public.characters_group (id_character, id_group) FROM stdin;
 
 
 --
--- Data for Name: chinpokomon; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: chinpokomon; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.chinpokomon (id, name, image) FROM stdin;
@@ -2088,7 +2113,7 @@ COPY public.chinpokomon (id, name, image) FROM stdin;
 
 
 --
--- Data for Name: episodes; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: episodes; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.episodes (id, name, season, episode, release_date, description, website_url, censored, paramount_plus_exclusive, image, has_website_url) FROM stdin;
@@ -2428,7 +2453,7 @@ COPY public.episodes (id, name, season, episode, release_date, description, webs
 
 
 --
--- Data for Name: families; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: families; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.families (id, name, images) FROM stdin;
@@ -2528,7 +2553,7 @@ COPY public.families (id, name, images) FROM stdin;
 
 
 --
--- Data for Name: fortnite_cosmetic_rarities; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: fortnite_cosmetic_rarities; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.fortnite_cosmetic_rarities (id, name) FROM stdin;
@@ -2541,7 +2566,7 @@ COPY public.fortnite_cosmetic_rarities (id, name) FROM stdin;
 
 
 --
--- Data for Name: fortnite_cosmetic_types; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: fortnite_cosmetic_types; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.fortnite_cosmetic_types (id, type) FROM stdin;
@@ -2559,7 +2584,7 @@ COPY public.fortnite_cosmetic_types (id, type) FROM stdin;
 
 
 --
--- Data for Name: fortnite_cosmetics; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: fortnite_cosmetics; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.fortnite_cosmetics (id, name, type, rarity, price, images, notes) FROM stdin;
@@ -2600,7 +2625,7 @@ COPY public.fortnite_cosmetics (id, name, type, rarity, price, images, notes) FR
 
 
 --
--- Data for Name: fortnite_items; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: fortnite_items; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.fortnite_items (id, name, image, effect) FROM stdin;
@@ -2611,7 +2636,7 @@ COPY public.fortnite_items (id, name, image, effect) FROM stdin;
 
 
 --
--- Data for Name: games; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: games; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.games (id, name, developer, platforms, release_date, images) FROM stdin;
@@ -2652,7 +2677,7 @@ COPY public.games (id, name, developer, platforms, release_date, images) FROM st
 
 
 --
--- Data for Name: groups; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: groups; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.groups (id, name, image) FROM stdin;
@@ -2756,7 +2781,116 @@ COPY public.groups (id, name, image) FROM stdin;
 
 
 --
--- Data for Name: specials; Type: TABLE DATA; Schema: public; Owner: southpark
+-- Data for Name: kenny_deaths; Type: TABLE DATA; Schema: public; Owner: -
+--
+
+COPY public.kenny_deaths (id, episode, image, killer, description) FROM stdin;
+1	1	img/kenny_deaths/1.jpg	70	Blasted by the Visitors' UFO, trampled by a herd of cattle, then run over by Officer Barbrady's police cruiser. Kenny was still alive after being shot and trampled, it was Barbrady's car which delivered the fatal blow. To prove to a denying Cartman that Kenny is dead, his body gets whacked with a stick by Stan and he gets his head pulled off by Kyle. His body is then eaten away at by rats. After Kenny's body is eaten, Kyle says "Rats."
+2	2	img/kenny_deaths/2.png	7	Shot by Mr. Garrison when trying to shoot Kathie Lee Gifford, which launches him into the air, and he is impaled on a flag pole. Both "Oh my God, they killed Kenny!" and "You bastards!" are said entirely by Kyle in this episode, as Stan is not present at the time.
+3	3	img/kenny_deaths/3.png	\N	Kenny seemingly gets crushed by a large volcanic boulder ejected from the volcano. Kyle says the "Oh my God! They killed Kenny!" line in this episode, but Kenny comes out from behind the boulder and says he is okay, only for his arm to catch fire and the boulder to roll over him, actually crushing him this time.
+4	3	img/kenny_deaths/4.png	21	He is later seen alive after the lava travels through the trench, only to be shot when Ned drops his gun on the ground, causing it to discharge.
+5	4	img/kenny_deaths/5.png	\N	His arms are ripped off by two Middle Park Cowboy players before a third tackles him, decapitating him in the process. The "Oh my God! They killed Kenny!" line is said by Kyle in this episode.
+6	5	img/kenny_deaths/6.png	26	Knocked into a microwave oven with a chair by a mutant clone of Stan, and the microwave turns on, cooking him to death. Kyle says the "Oh my God! They killed Kenny!" line to the mutant clone, and then he screams "You bastard!" at the microwave. He appears in the classroom briefly at the end but disappears after Terrance gives his presentation.
+7	6	img/kenny_deaths/7.png	578	Killed when Death touches him. Kyle yells "Oh my God! They killed Kenny!" and "You bastards!" at Death.
+8	7	img/kenny_deaths/8.png	\N	At the beginning of the episode, he is crushed by the MIR Space Station when it falls out of orbit and crashes on Earth. Revived as a zombie via Worcestershire sauce embalming.
+9	7	img/kenny_deaths/9.png	3	The zombified Kenny is cut in half with a chainsaw by Kyle to end the zombie curse. The "Oh my God, they killed Kenny!" line is said by Kyle, though "they" is changed to "I", reflecting the fact that it is he who kills Kenny this time. Kyle says to himself "You bastard!" (when he should have said "I'm a bastard!" unless speaking in the third person).
+10	7	img/kenny_deaths/10.png	\N	Rises from his grave again at the end of the episode, but is immediately crushed by a falling angel statue and then by a crashing airplane. Stan and Kyle are not there to say their usual lines, as they had left with Cartman to enjoy their Halloween candy.
+11	10	img/kenny_deaths/11.png	10	After he is turned into a duck-billed platypus by Damien, he gets shot by Jimbo after Jesus and Satan's match near the end of the episode.
+12	8	img/kenny_deaths/12.png	\N	Mauled to death by mutant turkeys; loses an eye in the attack.
+13	11	img/kenny_deaths/13.png	\N	Pierced by a scimitar carelessly swung by Ms. Ellen during her apprehension by Iraqi soldiers, and pinned to the wall of the third grade classroom. Stan then exclaims "Oh my God! She killed Kenny!"
+14	12	img/kenny_deaths/14.png	\N	While Mecha-Streisand is wrecking the town, Kenny dodges several things that would be the perfect cause for his death. Instead, it comes when he finds himself in a playground and begins to play tetherball with himself. He is scooped up by the rope, tied to the pole, and asphyxiated.
+15	13	img/kenny_deaths/15.png	\N	Dragged onto train tracks by a go-kart and run over by a train. Later, a video of the incident (recorded by Marvin Marsh) is shown on America's Stupidest Home Videos, and wins the $10,000 grand prize. Upon seeing this, Stan yells: "Oh my God! They videotaped killing Kenny!", and Kyle shouts: "You bastards!"
+16	15	img/kenny_deaths/16.png	1	Kills himself sacrificially with electrocution while turning on a hospital generator in an attempt to revitalize Dr. Mephesto.
+17	17	img/kenny_deaths/17.png	\N	Prior to Kenny's actual death, three near-death experiences occur that fool Stan and Kyle into thinking Kenny was killed. First, a car tips upside-down and crushes him, but the sunroof is open and he steps out; he then flies off a swingset into a brick wall, but survives; a gun misfires and Kenny appears to be shot in the arm, but the bullet narrowly misses him and gets caught in his sleeve; during the parade in the credits, a tree falls and crushes Kenny, finally killing him. The first two times that Kenny is thought to have been killed, Stan says, "Oh my god, they killed..." They then show Kenny still alive and Stan finishes with, "Oh, never mind." The third time, however, he says, "Goddammit!" Nothing is said when the tree falls on Kenny during the ending credits, as everyone seems to be oblivious to his death.
+18	16	img/kenny_deaths/18.png	\N	Falls into an open grave and is crushed by the gravestone beside it when it crumbles and topples over. Kyle says "You bastards" without a care, due to the revelation that his brother, Ike, was adopted, and Canadian. After Ike's bris, Kenny is in the classroom, in his seat, but after Mr. Garrison speaks, Kenny disappears and his seat is filled in with Craig Tucker.
+19	18	img/kenny_deaths/19.png	480	Crushed against a wall by an overpowered dodgeball throw from a Chinese opponent. Kyle, in pain, weakly says the "You bastards" line.
+20	19	img/kenny_deaths/20.png	\N	Torn apart by two audience members of the Jesus and Pals show during a riot on the show's set.
+21	20	img/kenny_deaths/21.png	310	Abducted by the Big Black Scary Monster.
+22	20	img/kenny_deaths/22.png	832	In Cartman's flashback, Kenny is crushed against a brick wall by Arthur Fonzarelli's motorcycle.
+23	21	img/kenny_deaths/23.png	\N	In a flashback to when he was in kindergarten (or preschool), he was blown up by a firecracker which he held for too long. Stan yells "My gosh kill Kenny!"; Kyle shouts "Oo bastards!"
+24	21	img/kenny_deaths/24.png	\N	Crushed by the bleachers at Stark's Pond when a large firework snake grows out of control and breaks the bleachers' support.
+25	22	img/kenny_deaths/25.png	\N	Trampled by a crowd leaving a movie theater. Stan and Kyle are not present; instead, a moviegoer stops as he exits, finding a penny on the ground, and says, "Oh my God, I found a penny!", and his friend replies, "You bastard!"
+26	23	img/kenny_deaths/26.png	\N	Close to the end of this episode, he is laughing with everyone, but flatlines due to a contracted fatal case of chickenpox.
+27	24	img/kenny_deaths/27.png	\N	His head explodes as a result of a seizure caused by the intensity of a planetarium demonstration when Stan and Kyle examine the control booth. Stan shouts "Oh my god! We killed Kenny!"; Kyle says "We're bastards!"
+28	25	img/kenny_deaths/28.png	\N	Trampled in a mosh pit in Cartman's tree house. Cartman is the one who says "Oh my God, they killed Kenny!" and a passing Kyle exclaims "You bastards!" at the treehouse before walking away.
+29	26	img/kenny_deaths/29.png	\N	Impaled through the head on the horn of the bull Cartman is riding.
+30	27	img/kenny_deaths/30.png	\N	Ozzy Osbourne bites his head off. The regular post-death line is changed to "Oh my God, Ozzy Osbourne bit Kenny's head off!". This is a reference to two incidents where Ozzy bit the heads off of live animals. One was a dove at a contract signing, and the other was when he bit the head off a bat in concert. However, Kenny is spontaneously revived moments later and can be seen standing next to Stan and Kyle in the crowd.
+31	28	img/kenny_deaths/31.png	63	Drowned and mauled by Stan's evil goldfish. The trademark post-Kenny-death catchphrase is not said since Stan and Kyle are talking about the fish.
+32	29	img/kenny_deaths/32.png	\N	Shot dead by police while attempting to surrender himself, Charles Manson, and Kyle. Charles Manson: "Oh my god! They killed the little orange-coat kid!" Kyle: "You bastards!"
+33	30	img/kenny_deaths/33.png	\N	Crushed by a derailed mining cart containing underpants. Amusingly, the boys say their usual speech rather quickly and emotionlessly (The speech comes out "ohmygodtheykilledkennyyoubastards.") and do not seem very saddened by his death, since all they cared about was finishing the paper for the Prop 10 meeting. As Stan and Kyle continue, the Underpants Gnomes look in awe at what just happened and interrupt the boys' speech with "Holy shit, we killed your friend!"
+34	31	img/kenny_deaths/34.png	\N	Caught in the conveyor belt in front of the prehistoric ice man exhibit. Stan says the first line as per usual, but Kyle does not say his line and instead says, "What? I'm not talking to you," since they are fighting over the ice man's name.
+35	32	img/kenny_deaths/35.png	\N	While talking with Kelly, Kenny gets struck by lightning. Stan and Kyle then say their usual lines. When Kelly asks who "they" are, Stan and Kyle respond with "You know. They" and "They're bastards." Kelly proceeds to do CPR on Kenny and successfully revives him.
+36	33	img/kenny_deaths/36.png	\N	Spontaneously combusts while holding in a fart. Because of the shocking and suddenness of the death, there is a long pause before the usual lines are said.
+37	34	img/kenny_deaths/37.png	\N	Dies in an unknown manner while waiting for Chef at the bus stop for a game of baseball, but miraculously revives at dawn.
+38	34	img/kenny_deaths/38.png	\N	Smashed to death by Veronica soon after she reveals her true succubus form and begins wrecking the church. Cartman, whose eyes are bandaged due to a botched eye surgery, asks "What? What happened you guys? Is Kenny okay?" His corpse (presumably from his first death in the episode, since his body was totally pulverized in the second death) is later taken to Cartman's optometrist at the end of the episode, claiming that Kenny is an organ donor and wants to donate his eyes to Cartman.
+39	35	img/kenny_deaths/39.png	\N	Killed by a bear while impersonating a deer in an attempt to distract Cartman.
+40	36	img/kenny_deaths/40.png	\N	Gets tossed into a box of rusty nails. Mr. Adler picks up his dead body and sees his dead lover in Kenny's hood. Stan and Kyle look on and comment on how messed up it is.
+41	37	img/kenny_deaths/41.png	\N	Pulled by a magnet into a giant fan, as part of a demonstration given by misfit mascot Jimmy, the "Don't Hold On To A Large Magnet While Someone Uses A Fan Nearby" Falcon.
+42	40	img/kenny_deaths/42.png	1	Sacrificially smacks his head into the conch shell that Moses is trapped in, opening it and saving the Jews. The usual post-death lines are not said, partially due to Stan being absent in this episode.
+43	42	img/kenny_deaths/43.png	\N	Has a seizure due to the Chinpokomon video game and spends most of the episode catatonic; bursts at the end of the episode, revealing that he was filled with rats.
+44	41	img/kenny_deaths/44.png	\N	Destroyed by a snow speeder while wearing an ED-209 costume.
+45	43	img/kenny_deaths/45.png	717	Beaten against everything in Cartman's bedroom by the Fonics Monkey. Stan says "Oh my God, Fonics Monkey killed Kenny!" Instead of Kyle's "You bastard!" line, Cartman says, "You're damn straight he did." because Kyle was not present. However, due to a continuity error, he is later seen alive with Kelly at the dance.
+46	44	img/kenny_deaths/46.png	\N	Gets frozen in carbonite by the CIA as a gift for Sally Struthers.
+47	45	img/kenny_deaths/47.png	\N	Burned to death by a US National Guard warning flare. However, Stan's grandfather Marvin Marsh shouts "You bastards!" instead of Kyle, to which Kyle angrily shouts "Hey!"
+48	46	img/kenny_deaths/48.png	\N	Crushed by a chandelier while singing "Have Yourself a Merry Little Christmas".
+49	47	img/kenny_deaths/49.png	\N	His insides explode due to the pressure buildup from a tampon stuck in his anus.
+50	48	img/kenny_deaths/50.png	\N	Dies from massive defecation after playing "The Brown Note". However, due to a continuity error, he seen alive on the bus at the end of the episode.
+51	49	img/kenny_deaths/51.png	\N	Thrown into the Platte River with cement shoes by Loogie's goons, however, the river is too shallow for him to sink, so during the credits, he begins hopping toward the shore. After a few hops, he falls into a concealed trench in the water and drowns. The lines of Stan and Kyle are not heard but Timmy does ride past shouting "TIMMY!" in his usual fashion.
+52	50	img/kenny_deaths/52.png	\N	Crushed by bricks, meant to be a Cartman test dummy, after flying off a sled. Stan says "Oh my God we killed Kenny." and Kyle replies "We killed Kenny?" Stan replies in a businesslike manner "We killed Kenny. We're bastards." Though he had already died, the boys still included a drawing of him when giving their presentation to the governor.
+53	52	img/kenny_deaths/53.png	\N	Shot accidentally by police in an Elián González-style raid in Romania.
+54	51	img/kenny_deaths/54.png	2	Bashed in the face with a frying pan by Cartman due to Cartman's Christina Aguilera hallucinations. Stan and Kyle deliver the catchphrase in an unusually relaxed soothing manner due to having overdosed on Ritalin.
+55	53	img/kenny_deaths/55.png	\N	Killed in a dream by his newborn alien-like brother. His father says "Oh my God, it killed Kenny!" and his mother shouts "Bad baby!"
+56	53	img/kenny_deaths/56.png	\N	Crushed by an ambulance after Stuart is loaded therein.
+57	54	img/kenny_deaths/57.png	\N	Crushed by a piano being lowered to the ground from the top floor of a building beside him, just after angrily leaving for home while Stan is very upset and sobbing because Kyle may die of kidney failure unless he gets one of Cartman's kidneys. Before leaving he says in his muffled way: "You never seem to care when I die!" After Stan cries some more and talks about how Kyle is going to die, Kenny says, "Now that does it! I have had enough of this bullshit! Screw you, Stan, I'm going home!" a line which is usually delivered by Cartman.
+58	55	img/kenny_deaths/58.png	\N	Explodes from gas buildup when a massive dose of antacid tablets (thought to be mints) is exposed to water that he drinks. Everybody present laughs and applauds, and Stan says, "That was a good one."
+59	56	img/kenny_deaths/59.png	\N	Flattened by an elevator just prior to Fingerbang's performance in the shopping mall.
+60	57	img/kenny_deaths/60.png	\N	As the boys cross the traffic light on their way to church, Kenny gets run over by a bus heading to Mexico. He is revealed, however, to still be alive in the follow-up episode "Probably".
+61	59	img/kenny_deaths/61.png	\N	Dragged to death over pavement by Timmy's wheelchair while attempting to fix it à la Speed. Stan: "Well now who didn't see that coming." Yet near the end, he makes a cameo appearance and then disappears before the scene ends.
+62	60	img/kenny_deaths/62.png	2	Smashed against a wall by Cartman's bedroom door when the monstrous possessed Cartman bursts out of his bedroom. Kyle is unable to say, "You bastard" (saying "You ba---") before he flees the Cartman house.
+63	61	img/kenny_deaths/63.png	\N	Crushed by a fallen stage light meant to kill Timmy's dysfunctional turkey, Gobbles. Stan says the line as "O mah Gah! Dey gil Genny!" as a result of the fake beard in his costume hurting his face.
+64	64	img/kenny_deaths/64.png	\N	Kenny's body is discovered by Mark Cotner and Linda Cotner, sacrificed at the "Carousel" ritual. Mark says, "It's a boy. They... killed him." and Linda says, "The bastards!"
+65	65	img/kenny_deaths/65.png	\N	Run over by a car. Kenny's death occurs while the boys are in the middle of producing The Spirit of Christmas, so Stan decides to have Kenny's character die in the film so they would not have to re-shoot anything.
+66	66	img/kenny_deaths/66.png	\N	Although he survives the plague from which he is suffering (brought on by the voluminous amount of the word "shit"), he vomits his intestines out just before the credits just after it is remarked that he did not die. Stan: "Holy shi...! Poo."
+67	67	img/kenny_deaths/67.png	\N	During Gloria Allred's speech near the end, a giant bird carries Kenny away in its talons and presumably eats him. However, due to a continuity error, he is seen alive during the Mountain Scout meeting at the end of the episode.
+68	68	img/kenny_deaths/68.png	1	Drowns himself in the Reflecting Pool in front of the Lincoln Memorial as part of the Cult of Blaintology's mass suicide. Stan says his catchphrase 3 times, using it to try and find Kyle in a massive crowd a la the game Marco Polo. Kyle replies twice.
+69	69	img/kenny_deaths/69.png	\N	Laughs himself to death after seeing Cartman's "I'm a little piggy" video when Scott Tenorman shows it to the entire town. His spirit is then seen coming out of his body, still laughing (similar to Who Framed Roger Rabbit). When the episode is first aired, his spirit was not shown.
+70	70	img/kenny_deaths/70.png	\N	Arms and legs chopped off with a cleaver by the environmentalists of the Earth Day Brainwashing organization and most likely dies from blood loss offscreen (as his limbs are back in the next episode).
+71	71	img/kenny_deaths/71.png	\N	Impaled through the face with a low hanging metal pipe while riding a roller coaster. Later in the episode, Cartman points out that Kenny dies all the time.
+72	72	img/kenny_deaths/72.png	171	When the boys approach the girls at their fort, Bebe throws a bladed boomerang at Clyde, who ducks, resulting in Kenny getting his face sliced in half by the boomerang. Cartman: "Ah, bitch!"
+73	73	img/kenny_deaths/73.png	\N	Falls into a smelting pot full of molten metal while trying to save the boys' Gamesphere (a parody of the Nintendo GameCube). Kyle reacts, saying "Oh my God, our Gamesphere!"
+74	74	img/kenny_deaths/74.png	\N	Killed alongside his Afghan counterpart by an air-strike. Stan's and Kyle's Afghan counterparts say “Ya Allah! Koshtaen Kayvano! Tol dayoos!”, which translates to "Oh God, they killed Kayvan! You bastards!" in Dari Persian. Kenny is also seen talking with Kyle, Stan, and the Afghanis in the background, although his alter ego is not.
+75	75	img/kenny_deaths/75.png	\N	Gets run over by a motorcycle. Stan and Kyle do not say their lines, while Cartman laughs at his death.
+76	76	img/kenny_deaths/76.png	224	Shot in the head by a dimwitted airport security officer who finds a toenail clipper in his pocket during a security scan, and mistakes him for a "terrorist". The trademark post-Kenny-death catchphrase is not said. Instead, Kyle's Jewish cousin Kyle Schwartz yells "Oh Jesus!"
+77	77	img/kenny_deaths/77.png	\N	He is seen dead in this episode, but it is never shown or mentioned how he died. One possibility is that he died after being hit in the crotch too many times when he and the others were playing Roshambo.
+78	78	img/kenny_deaths/78.png	\N	Permanently dies of muscular dystrophy (until "Red Sleigh Down"). This is the first of his deaths to be mourned over by most of the main and supporting characters.
+79	94	img/kenny_deaths/79.png	\N	Rob Schneider gets possessed by Kenny after eating a roast beef joint that contains his recently exorcised soul and dies after getting impaled by a flagpole (in reference to one of Kenny's deaths from "Weight Gain 4000").
+80	111	img/kenny_deaths/80.png	\N	Zapped by Saddam Hussein, posing as Prime Minister of Canada, with laser eyes, causing him to explode.
+81	117	img/kenny_deaths/81.png	\N	Tossed into the ceiling by "Mr. Jefferson" while dressed as Blanket Jackson.
+82	128	img/kenny_deaths/82.png	482	Shot by the Chinese mafia. Initially, his death moves Kyle to tears and he vows while holding him in his arms, "You didn't die for nothing. We're gonna get Wing back as our client and... and make a ton of money! I swear it to you!" Afterward, after regrouping with Stan and Cartman, he says "They killed Kenny!", to which Stan replies "Bastards!".
+83	129	img/kenny_deaths/83.png	\N	He is hit by an ice cream van and brought to Heaven but is resuscitated and kept alive on a feeding tube (à la Terri Schiavo). Note: Stan and Kyle's catchphrases for when Kenny dies are referenced twice in the episode. Outside the hospital where Kenny is in a vegetative state, Stan and Kyle lead a call/response protest where Stan shouts, "Don't kill Kenny!" while Kyle and the crowd respond, "You bastards!"
+84	129	img/kenny_deaths/84.png	\N	Kenny's feeding tube is removed. The public finally decide to let Kenny die after realizing they had disrespected his wish from his will of not being seen in a vegetative state on TV. His spirit returns to heaven, the archangel Michael responds gleefully, "Oh my god, they killed Kenny!" before returning him to lead the armies of Heaven.
+85	147	img/kenny_deaths/85.png	918	While Kenny himself is not killed, his World of Warcraft character is killed twice by Jenkins. Upon the first instance, Stan and Kyle say their respective lines through their characters.
+86	167	img/kenny_deaths/86.jpg	171	During the fight between Wendy Testaburger and Bebe Stevens, Bebe's gun fires, but neither she nor Wendy have been shot. Kenny is then seen eating dinner with his parents and Kevin, only for the fired bullet to fly through the window and through the back of Kenny's head, killing him. No lines are said for his death, though two pop tarts pop out of the toaster seconds after. This is the second time Bebe has killed Kenny (the first being in "Proper Condom Use").
+87	182	img/kenny_deaths/87.png	\N	Dies from syphilis after receiving oral sex from his girlfriend Tammy Warner behind the local TGI Fridays restaurant.
+88	191	img/kenny_deaths/88.png	\N	Blown up by a malfunctioning rocket fired by Coach Conners in an attempt to kill Vince McMahon. Since Kenny was portraying a Mexican wrestler, two of the Mexican fans in the stand stated the famous line in Spanish, referring to Kenny as his wrestling alter ego, "El Pollo Loco". Nevertheless, he is heard talking (and supposedly fighting) with Cartman at the ending scene, where the boys are not on camera (Cartman was fighting Kyle just before that).
+89	195	img/kenny_deaths/89.png	\N	Drowns in the mass of urine after the water park floods without his parka on. Stan exclaims "Oh my God, they killed Kenny!", but nobody replies as Kyle is not with him.
+90	196	img/kenny_deaths/90.png	1	Dies as a result of autoerotic asphyxiation, after choking himself with a belt while dressed as Batman upon the suggestion of a Center for Disease Control and Prevention agent testing for sex addiction.
+92	208	img/kenny_deaths/92.png	1	As Mysterion, shot himself to make Coon and Friends remember him dying.
+91	207	img/kenny_deaths/91.png	541	He is stabbed in the heart as Mysterion by the Cult of Cthulhu's leader, he wakes up alive and well in his bed the next day, his inability to remain dead is implied to be a result of Cthulhu's power. The lines "Oh my God, they killed Kenny!" and "You bastards!" were used respectively.
+93	208	img/kenny_deaths/93.png	1	As Mysterion, he kills himself in an attempt to be reborn and escape the City of R'Lyeh; he does so by leaping into a pit of large protruding metal blades and spires, and he is impaled.
+94	208	img/kenny_deaths/94.png	1	Shot himself again as Mysterion after Mintberry Crunch saves them and is seen being reborn.
+95	223	img/kenny_deaths/95.png	\N	Just as the school children praise Kenny for his accomplishments (and Cartman sings with glee about how he is no longer the poorest kid in the school), a gigantic reptilian bird (the existence of which was previously foreshadowed by the agnostic Mr. Weatherhead) breaks through the ceiling and tosses Kenny around with its mouth, right before he eats him whole, and flies away. The normal lines are not used; Stan simply replies, "What the fuck?" Cartman then sulks at the fact he is now the poorest kid in school again.
+96	229	img/kenny_deaths/96.png	\N	Dies of boredom while riding on a boat going 5 mph. Other factors that led up to his boredom include ziplining and horseback riding with tour groups. This death is seen in a live-action sequence and is the only death to do so. Kyle says the usual line when Kenny dies. Cartman, thinking Kyle was the one who suggested ziplining, retorts "No, not they, YOU! Look at what your ziplining idea has done! You killed Kenny, YOU're the bastard!" Kyle replies that he thinks it was Cartman's idea and adds "YOU killed Kenny, you bastard!" When Stan reveals that ziplining was his idea all along, Cartman says "You... You killed Kenny!" and Kyle says "You bastard! You bastard, Stan!"
+97	246	img/kenny_deaths/97.png	1	Dressed as Princess Kenny, he jumps out of the window at the Sony headquarters building in Japan in an attempt to fly. Princess Kenny crashes violently onto the pavement with blood splattering, horrifying pedestrians and the Sony employees. Princess Kenny, however, is quickly revived with the powers of cuteness and flies away to attend the Red Robin Wedding.
+98	279	img/kenny_deaths/98.png	\N	Shown via a photograph as one of the kids who have been "killed by a President on their phone".
+99	297	img/kenny_deaths/99.png	238	Gets killed by Alexa offscreen under Jeff Bezos' orders. At the end of the episode, Cartman is seen hauling his casket during the bike parade.
+100	308	img/kenny_deaths/100.png	814	Shot by Harrison Yates' tank while running away from the police.
+101	332	img/kenny_deaths/101.png	\N	Dies in a fiery explosion when his e-bike blows up while he's riding it home.
+\.
+
+
+--
+-- Data for Name: specials; Type: TABLE DATA; Schema: public; Owner: -
 --
 
 COPY public.specials (id, title, release_date, link, description, poster) FROM stdin;
@@ -2771,49 +2905,57 @@ COPY public.specials (id, title, release_date, link, description, poster) FROM s
 
 
 --
--- Name: album_songs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: album_songs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.album_songs_id_seq', 84, true);
 
 
 --
--- Name: albums_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: albums_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.albums_id_seq', 6, true);
 
 
 --
--- Name: characters_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: characters_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.characters_id_seq', 266, true);
 
 
 --
--- Name: episodes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: episodes_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.episodes_id_seq', 13, true);
 
 
 --
--- Name: family_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: family_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.family_id_seq', 71, true);
 
 
 --
--- Name: games_id_seq; Type: SEQUENCE SET; Schema: public; Owner: southpark
+-- Name: games_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
 SELECT pg_catalog.setval('public.games_id_seq', 50, true);
 
 
 --
--- Name: albums albums_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: kenny_deaths PRIMARY_KEY; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.kenny_deaths
+    ADD CONSTRAINT "PRIMARY_KEY" PRIMARY KEY (id);
+
+
+--
+-- Name: albums albums_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.albums
@@ -2821,7 +2963,7 @@ ALTER TABLE ONLY public.albums
 
 
 --
--- Name: alter_ego alter_ego_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: alter_ego alter_ego_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.alter_ego
@@ -2829,7 +2971,7 @@ ALTER TABLE ONLY public.alter_ego
 
 
 --
--- Name: butters_punishments butters_punisments_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: butters_punishments butters_punisments_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.butters_punishments
@@ -2837,7 +2979,7 @@ ALTER TABLE ONLY public.butters_punishments
 
 
 --
--- Name: characters_group characters_group_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters_group characters_group_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters_group
@@ -2845,7 +2987,7 @@ ALTER TABLE ONLY public.characters_group
 
 
 --
--- Name: characters characters_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters characters_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters
@@ -2853,7 +2995,7 @@ ALTER TABLE ONLY public.characters
 
 
 --
--- Name: chinpokomon chinpokomon_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: chinpokomon chinpokomon_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.chinpokomon
@@ -2861,7 +3003,7 @@ ALTER TABLE ONLY public.chinpokomon
 
 
 --
--- Name: episodes episodes_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: episodes episodes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.episodes
@@ -2869,7 +3011,7 @@ ALTER TABLE ONLY public.episodes
 
 
 --
--- Name: families family_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: families family_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.families
@@ -2877,7 +3019,7 @@ ALTER TABLE ONLY public.families
 
 
 --
--- Name: fortnite_cosmetic_rarities fortnite_cosmetic_rarities_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetic_rarities fortnite_cosmetic_rarities_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_cosmetic_rarities
@@ -2885,7 +3027,7 @@ ALTER TABLE ONLY public.fortnite_cosmetic_rarities
 
 
 --
--- Name: fortnite_cosmetic_types fortnite_cosmetic_types_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetic_types fortnite_cosmetic_types_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_cosmetic_types
@@ -2893,7 +3035,7 @@ ALTER TABLE ONLY public.fortnite_cosmetic_types
 
 
 --
--- Name: fortnite_cosmetics fortnite_cosmetics_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetics fortnite_cosmetics_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_cosmetics
@@ -2901,7 +3043,7 @@ ALTER TABLE ONLY public.fortnite_cosmetics
 
 
 --
--- Name: fortnite_items fortnite_items_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_items fortnite_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_items
@@ -2909,7 +3051,7 @@ ALTER TABLE ONLY public.fortnite_items
 
 
 --
--- Name: games games_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: games games_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.games
@@ -2917,7 +3059,7 @@ ALTER TABLE ONLY public.games
 
 
 --
--- Name: groups groups_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: groups groups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.groups
@@ -2925,7 +3067,7 @@ ALTER TABLE ONLY public.groups
 
 
 --
--- Name: album_songs id; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: album_songs id; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.album_songs
@@ -2933,7 +3075,7 @@ ALTER TABLE ONLY public.album_songs
 
 
 --
--- Name: specials specials_pkey; Type: CONSTRAINT; Schema: public; Owner: southpark
+-- Name: specials specials_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.specials
@@ -2941,7 +3083,7 @@ ALTER TABLE ONLY public.specials
 
 
 --
--- Name: fortnite_cosmetics cosmetic_rarities; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetics cosmetic_rarities; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_cosmetics
@@ -2949,7 +3091,7 @@ ALTER TABLE ONLY public.fortnite_cosmetics
 
 
 --
--- Name: fortnite_cosmetics cosmetic_type; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: fortnite_cosmetics cosmetic_type; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.fortnite_cosmetics
@@ -2957,7 +3099,15 @@ ALTER TABLE ONLY public.fortnite_cosmetics
 
 
 --
--- Name: butters_punishments episode of pusisment; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: kenny_deaths episode; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.kenny_deaths
+    ADD CONSTRAINT episode FOREIGN KEY (episode) REFERENCES public.episodes(id);
+
+
+--
+-- Name: butters_punishments episode of pusisment; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.butters_punishments
@@ -2965,7 +3115,7 @@ ALTER TABLE ONLY public.butters_punishments
 
 
 --
--- Name: characters episode_debut_fkey; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters episode_debut_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters
@@ -2973,7 +3123,7 @@ ALTER TABLE ONLY public.characters
 
 
 --
--- Name: characters family_fkey; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters family_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters
@@ -2981,7 +3131,7 @@ ALTER TABLE ONLY public.characters
 
 
 --
--- Name: album_songs fk_album; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: album_songs fk_album; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.album_songs
@@ -2989,7 +3139,7 @@ ALTER TABLE ONLY public.album_songs
 
 
 --
--- Name: characters_group fk_character; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters_group fk_character; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters_group
@@ -2997,7 +3147,7 @@ ALTER TABLE ONLY public.characters_group
 
 
 --
--- Name: characters_group fk_group; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: characters_group fk_group; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.characters_group
@@ -3005,7 +3155,15 @@ ALTER TABLE ONLY public.characters_group
 
 
 --
--- Name: alter_ego original_character_fkey; Type: FK CONSTRAINT; Schema: public; Owner: southpark
+-- Name: kenny_deaths killer; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.kenny_deaths
+    ADD CONSTRAINT killer FOREIGN KEY (killer) REFERENCES public.characters(id);
+
+
+--
+-- Name: alter_ego original_character_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.alter_ego
@@ -3016,5 +3174,5 @@ ALTER TABLE ONLY public.alter_ego
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 1Vt7yZulHsdc0cU24btMX2Fh9ehTKAMaBv8BsnWz91eFgnGqBTPwbebj9Jnscdv
+\unrestrict o8bWAEMr47tKbVr3KhMMnntdCRRUXJv1ha8ellD4X4fNhYGuGyPYyIMxjDLA4su
 
