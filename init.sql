@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict GyKCYhGBkyLjHB8i1rydrD1F5rwIJ1dTn6QwaiFM8GRPAKE49UXxYZkT7InbAp8
+\restrict oT7hiUj84mejwvAR7sAtm28Sl7bzryrhybuMmm8V5pKAx5ne8pV6Xhc0YuM2iJJ
 
 -- Dumped from database version 15.15 (Debian 15.15-1.pgdg13+1)
 -- Dumped by pg_dump version 15.15 (Debian 15.15-1.pgdg13+1)
@@ -1752,7 +1752,13 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1032	Kip Drordy	92	July 17th	8	\N	199	{/img/characters/show/Kip_Drordry.png}	f
 1031	Kindergartner with Cyan Hood	\N	\N	5	\N	60	{/img/characters/show/Kindergartner_CyanHood.png}	f
 1030	Kindergartner Girl with Brown Pigtails	\N	\N	6	\N	60	{/img/characters/show/Preschoolers_Brown_Haired_Pigtail_Girl.png}	f
-1049	Keller's Bike Shop Owner	\N	\N	\N	\N	332	{/img/characters/show/Kellers_bike_shop_owner.png}	\N
+1049	Keller's Bike Shop Owner	\N	\N	\N	\N	332	{/img/characters/show/Kellers_bike_shop_owner.png}	f
+1050	4 News Reporter	\N	\N	\N	\N	333	{/img/characters/show/4_News_Reporter.png}	f
+1051	Bullshit Cowboy	\N	\N	\N	\N	335	{/img/characters/show/Bullshit_Cowboy.png}	f
+1052	Chase Chadwick	\N	\N	10	\N	334	{/img/characters/show/Chase_Chadwick.png}	f
+1053	Destiny	\N	\N	\N	\N	335	{/img/characters/show/Destiny_Cow.png}	f
+1054	Dr Sandra Lee	\N	December 20th	55	\N	333	{/img/characters/show/Dr._Pimple_Popper.png}	t
+1055	Jasper	\N	\N	\N	\N	337	{/img/characters/show/Jasper_Firefighter.png}	f
 \.
 
 
@@ -3179,5 +3185,5 @@ ALTER TABLE ONLY public.alter_ego
 -- PostgreSQL database dump complete
 --
 
-\unrestrict GyKCYhGBkyLjHB8i1rydrD1F5rwIJ1dTn6QwaiFM8GRPAKE49UXxYZkT7InbAp8
+\unrestrict oT7hiUj84mejwvAR7sAtm28Sl7bzryrhybuMmm8V5pKAx5ne8pV6Xhc0YuM2iJJ
 
