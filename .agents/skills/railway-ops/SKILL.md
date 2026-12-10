@@ -65,3 +65,16 @@ This skill provides step-by-step procedures and scripts for managing the South P
 3. **Verify Deployment Post-Migration**:
    - Check `/api/` to ensure database connection and PostgreSQL version are healthy.
    - Verify sample records from updated tables.
+
+---
+
+## Workflow 4: Automated Database Sync via GitHub Actions (`master`)
+
+The workflow `.github/workflows/sync-railway-database.yml` automatically synchronizes `init.sql` to Railway PostgreSQL on `push` to `master` when `init.sql` changes (and supports manual `workflow_dispatch` with an optional `dry_run_only` flag):
+
+1. **Required GitHub Secret**:
+   - Configure repository secret `SOUTHPARK_DATABASE_URL` in GitHub (**Settings → Secrets and variables → Actions**) using Railway's **public** PostgreSQL connection string (`DATABASE_PUBLIC_URL`). SSL (`PGSSLMODE=require`) is enforced automatically by the workflow.
+2. **Pipeline Safeguards**:
+   - **Dry-run validation**: Restores `init.sql` inside a single transaction on an ephemeral `postgres:18` container and verifies minimum row counts across all 10 core tables.
+   - **Pre-update backup**: Captures a `pg_dump` from Railway PostgreSQL 18 and uploads it as a 30-day GitHub Actions artifact (`railway-db-backup-<run_id>`).
+   - **Transactional apply & health check**: Applies `init.sql` with `psql -v ON_ERROR_STOP=1 --single-transaction`, verifies post-update row counts, and checks `https://api-south-park-production.up.railway.app/api/`.
