@@ -1,0 +1,185 @@
+name: Sync Railway PostgreSQL Database
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "init.sql"
+  workflow_dispatch:
+    inputs:
+      dry_run_only:
+        description: "Validate init.sql in ephemeral PostgreSQL 18 without updating Railway"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: railway-database-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate-init-sql:
+    name: Validate init.sql on PostgreSQL 18
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: southpark_test
+          POSTGRES_USER: southpark
+          POSTGRES_PASSWORD: testpassword
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U southpark -d southpark_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Dry-run restore init.sql in single transaction
+        run: |
+          docker run --rm --network host -i postgres:18 \
+            psql "postgresql://southpark:testpassword@127.0.0.1:5432/southpark_test" \
+            -v ON_ERROR_STOP=1 --single-transaction < init.sql
+
+      - name: Verify core table row counts (dry-run)
+        run: |
+          docker run --rm --network host -i postgres:18 \
+            psql "postgresql://southpark:testpassword@127.0.0.1:5432/southpark_test" \
+            -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          DECLARE
+            c_characters int;
+            c_episodes int;
+            c_songs int;
+            c_albums int;
+            c_alter_ego int;
+            c_families int;
+            c_games int;
+            c_specials int;
+            c_chinpokomon int;
+            c_kenny_deaths int;
+          BEGIN
+            SELECT COUNT(*) INTO c_characters FROM characters;
+            SELECT COUNT(*) INTO c_episodes FROM episodes;
+            SELECT COUNT(*) INTO c_songs FROM album_songs;
+            SELECT COUNT(*) INTO c_albums FROM albums;
+            SELECT COUNT(*) INTO c_alter_ego FROM alter_ego;
+            SELECT COUNT(*) INTO c_families FROM families;
+            SELECT COUNT(*) INTO c_games FROM games;
+            SELECT COUNT(*) INTO c_specials FROM specials;
+            SELECT COUNT(*) INTO c_chinpokomon FROM chinpokomon;
+            SELECT COUNT(*) INTO c_kenny_deaths FROM kenny_deaths;
+
+            RAISE NOTICE 'Dry-run counts -> characters: %, episodes: %, album_songs: %, albums: %, alter_ego: %, families: %, games: %, specials: %, chinpokomon: %, kenny_deaths: %',
+              c_characters, c_episodes, c_songs, c_albums, c_alter_ego,
+              c_families, c_games, c_specials, c_chinpokomon, c_kenny_deaths;
+
+            IF c_characters < 540 THEN RAISE EXCEPTION 'characters count too low: %', c_characters; END IF;
+            IF c_episodes < 328 THEN RAISE EXCEPTION 'episodes count too low: %', c_episodes; END IF;
+            IF c_songs < 85 THEN RAISE EXCEPTION 'album_songs count too low: %', c_songs; END IF;
+            IF c_albums < 6 THEN RAISE EXCEPTION 'albums count too low: %', c_albums; END IF;
+            IF c_alter_ego < 100 THEN RAISE EXCEPTION 'alter_ego count too low: %', c_alter_ego; END IF;
+            IF c_families < 67 THEN RAISE EXCEPTION 'families count too low: %', c_families; END IF;
+            IF c_games < 33 THEN RAISE EXCEPTION 'games count too low: %', c_games; END IF;
+            IF c_specials < 7 THEN RAISE EXCEPTION 'specials count too low: %', c_specials; END IF;
+            IF c_chinpokomon < 30 THEN RAISE EXCEPTION 'chinpokomon count too low: %', c_chinpokomon; END IF;
+            IF c_kenny_deaths < 100 THEN RAISE EXCEPTION 'kenny_deaths count too low: %', c_kenny_deaths; END IF;
+          END $$;
+          SQL
+
+  update-railway-database:
+    name: Backup & Update Railway PostgreSQL
+    needs: validate-init-sql
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run_only == true) }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check SOUTHPARK_DATABASE_URL secret
+        env:
+          SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
+        run: |
+          if [ -z "$SOUTHPARK_DATABASE_URL" ]; then
+            echo "::error::GitHub Secret SOUTHPARK_DATABASE_URL is not configured. Set it to Railway's public PostgreSQL URL (DATABASE_PUBLIC_URL)."
+            exit 1
+          fi
+
+      - name: Take pre-update backup from Railway PostgreSQL
+        env:
+          SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
+        run: |
+          docker run --rm \
+            -e PGSSLMODE=require \
+            -e DATABASE_URL="$SOUTHPARK_DATABASE_URL" \
+            postgres:18 \
+            sh -c 'pg_dump "$DATABASE_URL" --clean --if-exists --no-owner --no-acl' \
+            > railway_pre_update_backup.sql
+
+          if [ ! -s railway_pre_update_backup.sql ]; then
+            echo "::error::Pre-update backup is empty. Aborting Railway database update."
+            exit 1
+          fi
+          ls -lh railway_pre_update_backup.sql
+
+      - name: Upload pre-update backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: railway-db-backup-${{ github.run_id }}
+          path: railway_pre_update_backup.sql
+          retention-days: 30
+
+      - name: Apply init.sql to Railway PostgreSQL (single transaction)
+        env:
+          SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
+        run: |
+          docker run --rm -i \
+            -e PGSSLMODE=require \
+            -e DATABASE_URL="$SOUTHPARK_DATABASE_URL" \
+            postgres:18 \
+            sh -c 'psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction' \
+            < init.sql
+
+      - name: Verify Railway PostgreSQL table row counts
+        env:
+          SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
+        run: |
+          docker run --rm -i \
+            -e PGSSLMODE=require \
+            -e DATABASE_URL="$SOUTHPARK_DATABASE_URL" \
+            postgres:18 \
+            sh -c 'psql "$DATABASE_URL" -v ON_ERROR_STOP=1' <<'SQL'
+          DO $$
+          DECLARE
+            c_characters int;
+            c_episodes int;
+            c_kenny_deaths int;
+          BEGIN
+            SELECT COUNT(*) INTO c_characters FROM characters;
+            SELECT COUNT(*) INTO c_episodes FROM episodes;
+            SELECT COUNT(*) INTO c_kenny_deaths FROM kenny_deaths;
+
+            RAISE NOTICE 'Railway post-update counts -> characters: %, episodes: %, kenny_deaths: %',
+              c_characters, c_episodes, c_kenny_deaths;
+
+            IF c_characters < 540 THEN RAISE EXCEPTION 'characters count too low: %', c_characters; END IF;
+            IF c_episodes < 328 THEN RAISE EXCEPTION 'episodes count too low: %', c_episodes; END IF;
+            IF c_kenny_deaths < 100 THEN RAISE EXCEPTION 'kenny_deaths count too low: %', c_kenny_deaths; END IF;
+          END $$;
+          SQL
+
+      - name: Verify live Railway API health endpoint
+        run: |
+          RESPONSE=$(curl -fsS --retry 3 --retry-delay 5 "https://api-south-park-production.up.railway.app/api/")
+          echo "Health response: $RESPONSE"
+          echo "$RESPONSE" | grep -q '"status":"connected"'
