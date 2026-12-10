@@ -29,6 +29,7 @@ from src.controller.music import music_endpoints
 from src.controller.others import (
     easter_egg_endpoint,
     fortnite_endpoints,
+    kenny_deaths_endpoints,
     miscellaneous_endpoints,
 )
 from src.controller.structure import (
@@ -112,6 +113,7 @@ app.include_router(health_check_endpoints.router)
 app.include_router(tv_show_endpoints.router)
 app.include_router(miscellaneous_endpoints.router)
 app.include_router(fortnite_endpoints.router)
+app.include_router(kenny_deaths_endpoints.router)
 
 # Configure custom 404 handler
 app.add_exception_handler(404, custom_404_handler)

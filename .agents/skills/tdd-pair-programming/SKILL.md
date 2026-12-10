@@ -98,4 +98,4 @@ poetry run ruff format --check
 - [ ] Every behavior started with a verified **RED** test.
 - [ ] Minimal **GREEN** implementation verified.
 - [ ] **REFACTOR** passed `ruff check`, `ruff format --check`, and `poetry run pytest`.
-- [ ] Small, atomic commits after each completed block using prefixes like `test(...)`, `feat(...)`, `fix(...)`, or `refactor(...)`.
+- [ ] Small, atomic commits after each completed block following `.agents/rules/git-commits.md` (English Conventional Commits subject + structured `Changes:`, `Verification:`, and `State / Next:` body reflecting completed and remaining Test List items).

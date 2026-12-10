@@ -107,19 +107,19 @@
         #version_text {
                 display: block;
                 position: absolute;
+                right: 1vw;
                 color: white;
                 background-color: black;
-                font-size: 1.3vw;
-                width: fit-content;
-                padding: 0.5vw;
+                font-size: 1.2vw;
+                width: max-content;
+                padding: 0.5vw 0.9vw;
                 margin-top: 1vw;
                 text-decoration: none;
-                margin-right: 1vw;
-                margin-left: 86%;
                 border-radius: 8px;
                 font-family: "Waffle-Soft";
-                line-height: 2vw;
+                line-height: 1.7vw;
                 text-align: center;
+                white-space: nowrap;
         }
 
         div.menu_button {
