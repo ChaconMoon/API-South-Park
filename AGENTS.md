@@ -105,7 +105,19 @@ All REST endpoints must adhere to standard JSON error patterns:
 
 ---
 
-## 6. Antigravity Agents & Skills Available
+## 6. Git Commit Standards (AI-Readable History)
+
+Every commit created in this repository must follow `.agents/rules/git-commits.md`:
+- Write commit messages in **English** using Conventional Commits (`<type>(<Scope>): <imperative summary>`).
+- **Never create title-only commits.** Always include a structured body separated by a blank line with three required sections:
+  - `Changes:` — exact files, components, data/schema updates, or behavioral changes in the commit.
+  - `Verification:` — exact checks/tests executed and their observed results (or explicit `Not run` reason for docs-only commits).
+  - `State / Next:` — current state of the feature/branch/process and any pending follow-ups so another AI reading `git log` knows exactly where work stands.
+- Keep descriptions factual and precise; never report unexecuted checks as passed.
+
+---
+
+## 7. Antigravity Agents & Skills Available
 
 When pair programming in this repo, use the specialized agents, rules, and skills:
 - **Agents**:
@@ -121,3 +133,4 @@ When pair programming in this repo, use the specialized agents, rules, and skill
   - `southpark-quality-check`: Complete Ruff lint + Pytest test verification pipeline.
 - **Rules**:
   - `.agents/rules/tdd-workflow.md`: Test-First discipline, turn respect, markers, assertions, and DB mocking boundaries.
+  - `.agents/rules/git-commits.md`: Mandatory English Conventional Commits with structured `Changes:`, `Verification:`, and `State / Next:` descriptions for AI-readable repository history.
