@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict o8bWAEMr47tKbVr3KhMMnntdCRRUXJv1ha8ellD4X4fNhYGuGyPYyIMxjDLA4su
+\restrict oT7hiUj84mejwvAR7sAtm28Sl7bzryrhybuMmm8V5pKAx5ne8pV6Xhc0YuM2iJJ
 
 -- Dumped from database version 15.15 (Debian 15.15-1.pgdg13+1)
 -- Dumped by pg_dump version 15.15 (Debian 15.15-1.pgdg13+1)
@@ -1752,7 +1752,13 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1032	Kip Drordy	92	July 17th	8	\N	199	{/img/characters/show/Kip_Drordry.png}	f
 1031	Kindergartner with Cyan Hood	\N	\N	5	\N	60	{/img/characters/show/Kindergartner_CyanHood.png}	f
 1030	Kindergartner Girl with Brown Pigtails	\N	\N	6	\N	60	{/img/characters/show/Preschoolers_Brown_Haired_Pigtail_Girl.png}	f
-1049	Keller's Bike Shop Owner	\N	\N	\N	\N	332	{/img/characters/show/Kellers_bike_shop_owner.png}	\N
+1049	Keller's Bike Shop Owner	\N	\N	\N	\N	332	{/img/characters/show/Kellers_bike_shop_owner.png}	f
+1050	4 News Reporter	\N	\N	\N	\N	333	{/img/characters/show/4_News_Reporter.png}	f
+1051	Bullshit Cowboy	\N	\N	\N	\N	335	{/img/characters/show/Bullshit_Cowboy.png}	f
+1052	Chase Chadwick	\N	\N	10	\N	334	{/img/characters/show/Chase_Chadwick.png}	f
+1053	Destiny	\N	\N	\N	\N	335	{/img/characters/show/Destiny_Cow.png}	f
+1054	Dr Sandra Lee	\N	December 20th	55	\N	333	{/img/characters/show/Dr._Pimple_Popper.png}	t
+1055	Jasper	\N	\N	\N	\N	337	{/img/characters/show/Jasper_Firefighter.png}	f
 \.
 
 
@@ -2448,7 +2454,12 @@ COPY public.episodes (id, name, season, episode, release_date, description, webs
 329	Sora Not Sorry	28	3	2025-11-13	Butters' AI revenge plan backfires, igniting an epidemic of fake videos at school that leaves Detective Harris struggling to tell fantasy from reality	https://www.southparkstudios.com/episodes/wqnkli/south-park-sora-not-sorry-season-28-ep-3	f	t	img/episodes/329.jpg	t
 330	Turkey Trot	28	4	2025-11-26	The town’s annual Turkey Trot turns chaotic when Cartman uses questionable cutting-edge science to win the race. 	https://www.southparkstudios.com/episodes/o1a4x8/south-park-turkey-trot-season-28-ep-4	f	t	img/episodes/330.jpg	t
 331	The Crap Out	28	5	2025-12-10	Satan’s due, Stan’s praying, and only a Christmas miracle can deliver the Antichrist on time.	https://www.southparkstudios.com/episodes/ow42kg/south-park-the-crap-out-season-28-ep-5	f	t	img/episodes/331.jpg	t
-332	South American Biker Gangs	29	1	2026-09-16	When e-bikes arrive in South America, the boys take over the streets and the parents of South America can hardly recognize South America.	\N	f	t	img/episodes/332.jpg	f
+332	South American Biker Gangs	29	1	2026-09-16	When e-bikes arrive in South America, the boys take over the streets and the parents of South America can hardly recognize South America.	https://www.southparkstudios.com/episodes/g8pkh1/south-park-south-american-biker-gangs-season-29-ep-1	f	t	img/episodes/332.jpg	t
+337	City Endings	29	6	2026-11-25	When mysterious power outages strike South America, the townspeople fear Chinese cyberattacks. It’s up to the boys to discover what’s really going on.	https://www.southparkstudios.com/episodes/d10hey/south-park-city-endings-season-29-ep-6	f	t	img/episodes/337.jpg	t
+336	We Be Clubbin	29	5	2026-11-11	When club sports take over Craig’s afternoons and weekends, Tweek signs up to spend more time with him. Soon his whole family struggles to keep up.	https://www.southparkstudios.com/episodes/v2e0ld/south-park-we-be-clubbin-season-29-ep-5	f	t	img/episodes/336.jpg	t
+335	Guinea Pig On A Stick	29	4	2026-10-28	When South America’s beef becomes highly prized and sought after, the four boys fight to keep it in local hands.	https://www.southparkstudios.com/episodes/mynp1v/south-park-guinea-pig-on-a-stick-season-29-ep-4	f	t	img/episodes/335.jpg	t
+334	You Like That On Your Face	29	3	2026-10-14	When aura battles take over South America, Kyle tries to help his little brother not be cringe.	https://www.southparkstudios.com/episodes/6tnilu/south-park-you-like-that-on-your-face-season-29-ep-3	f	t	img/episodes/334.jpg	t
+333	BILLIONAIRE WEENIETOWN	29	2	2026-09-30	Butters is unhappy with the data centers that the billionaires are building in our backyards.	https://www.southparkstudios.com/episodes/wh7480/south-park-billionaire-weenietown-season-29-ep-2	f	t	img/episodes/333.jpg	t
 \.
 
 
@@ -3174,5 +3185,5 @@ ALTER TABLE ONLY public.alter_ego
 -- PostgreSQL database dump complete
 --
 
-\unrestrict o8bWAEMr47tKbVr3KhMMnntdCRRUXJv1ha8ellD4X4fNhYGuGyPYyIMxjDLA4su
+\unrestrict oT7hiUj84mejwvAR7sAtm28Sl7bzryrhybuMmm8V5pKAx5ne8pV6Xhc0YuM2iJJ
 
