@@ -52,3 +52,6 @@ class EpisodeDB(Base):
     butters_punishments = relationship(
         "ButtersPunishmentsDB", back_populates="episode_ref", cascade="all, delete-orphan"
     )
+    kenny_deaths = relationship(
+        "KennyDeathDB", back_populates="episode_ref", cascade="all, delete-orphan"
+    )

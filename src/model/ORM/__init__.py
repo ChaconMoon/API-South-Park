@@ -11,6 +11,7 @@ from .fortnite_cosmetics_db import FortniteCosmeticDB
 from .fortnite_cosmetics_rarity_db import FortniteCosmeticsRarityDB
 from .fortnite_items_db import FortniteItemsDB
 from .groups_db import GroupDB
+from .kenny_death_db import KennyDeathDB
 
 __all__ = [
     "AlbumDB",
@@ -27,4 +28,5 @@ __all__ = [
     "FortniteCosmeticsRarityDB",
     "FortniteCosmeticTypesDB",
     "FortniteItemsDB",
+    "KennyDeathDB",
 ]

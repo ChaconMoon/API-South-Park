@@ -11,13 +11,14 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 
 from src.controller.database_base import Base
-from src.controller.database_connection import get_character_group_table
+from src.model.ORM.characters_group_table import characters_group_table
 
 if TYPE_CHECKING:
     from src.model.ORM.alter_ego_db import AlterEgoDB  # noqa: F401
     from src.model.ORM.episode_db import EpisodeDB  # noqa: F401
     from src.model.ORM.families_db import FamilyDB  # noqa: F401
     from src.model.ORM.groups_db import GroupDB  # noqa: F401
+    from src.model.ORM.kenny_death_db import KennyDeathDB  # noqa: F401
 
 
 class CharacterDB(Base):
@@ -54,5 +55,6 @@ class CharacterDB(Base):
     debut = relationship("EpisodeDB", back_populates="debut_characters")
     alteregos = relationship("AlterEgoDB", back_populates="character")
     groups = relationship(
-        "GroupDB", secondary=get_character_group_table(), back_populates="characters"
+        "GroupDB", secondary=characters_group_table, back_populates="characters"
     )
+    kenny_deaths = relationship("KennyDeathDB", back_populates="killer_ref")

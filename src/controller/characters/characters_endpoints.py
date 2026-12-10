@@ -371,11 +371,13 @@ def show_random_alterego(request: Request, response: Response, character: int = 
             response.status_code = status.HTTP_200_OK
     return json
 
+
 # Create the endpoint to get the family images.
 @router.get("/api/families/{id}/image/{image_id}")
 def show_family_image(
-    id: int, image_id: int,
-    size: Annotated[str, Query(regex="^(original|small|medium|large)$")] = "original"
+    id: int,
+    image_id: int,
+    size: Annotated[str, Query(pattern="^(original|small|medium|large)$")] = "original",
 ) -> StreamingResponse:
     """
     Get the image of a family.
@@ -386,13 +388,11 @@ def show_family_image(
     :type image_id: int
     :param size: The size of the image
     [original (1920x1080), small (640x480), medium (960x540), large (1280x720)].
-    :type size: Annotated[str, Query(regex="(original|small|medium|large)$")]
+    :type size: Annotated[str, Query(pattern="(original|small|medium|large)$")]
     :return: The image of the family.
     :rtype: StreamingResponse
     """
-    return get_family_image(family_id=id,image_id=image_id, size=size)
-
-
+    return get_family_image(family_id=id, image_id=image_id, size=size)
 
 
 # Create the endpoint to get the families.

@@ -6,15 +6,11 @@ This Module define the tests to check if the Health Check returns a correct stat
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_database_connection_correct():
+@pytest.mark.integration
+def test_database_connection_correct(client):
     """Test A Correct Response of the Health Check."""
     fake_response = {
         "version": """PostgreSQL 15.14 (Debian 15.14-1.pgdg13+1) on x86_64-pc-linux-gnu,
@@ -26,11 +22,12 @@ def test_database_connection_correct():
     ) as databse_status:
         databse_status.return_value = fake_response
         response = client.get("/api")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_database_connection_error():
+@pytest.mark.integration
+def test_database_connection_error(client):
     """Test A Error Response of the Health Check."""
     fake_response = {"error": "ERROR", "status": "failed"}
     with patch(
@@ -38,5 +35,5 @@ def test_database_connection_error():
     ) as database_status:
         database_status.return_value = fake_response
         response = client.get("/api")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response

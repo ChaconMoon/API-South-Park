@@ -6,15 +6,11 @@ This module define the test for the game databse.
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_game_database_correct():
+@pytest.mark.integration
+def test_game_database_correct(client):
     """Test a correct response in Game Endpont."""
     fake_response = {
         "id": 28,
@@ -27,21 +23,23 @@ def test_game_database_correct():
     with patch("src.controller.games.games_endpoint.get_game_by_id") as database_response:
         database_response.return_value = fake_response
         response = client.get("api/games/28")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_game_database_not_found():
+@pytest.mark.integration
+def test_game_database_not_found(client):
     """Test a not found response in Game Endpont."""
     fake_response = {"error": "Game not found", "status": "Not Found"}
     with patch("src.controller.games.games_endpoint.get_game_by_id") as database_response:
         database_response.return_value = fake_response
         response = client.get("api/games/28")
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_game_database_not_available():
+@pytest.mark.integration
+def test_game_database_not_available(client):
     """Test a not available response in Game Endpont."""
     fake_response = {
         "error": "Database not available",
@@ -50,5 +48,5 @@ def test_game_database_not_available():
     with patch("src.controller.games.games_endpoint.get_game_by_id") as database_response:
         database_response.return_value = fake_response
         response = client.get("api/games/28")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response

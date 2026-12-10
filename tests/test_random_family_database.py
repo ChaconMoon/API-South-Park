@@ -6,15 +6,11 @@ This Module define the tests to the responses in family databse.
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_family_database_correct():
+@pytest.mark.integration
+def test_family_database_correct(client):
     """Test A Correct Response in Random Family Endpoint."""
     fake_response = {
         "family": {
@@ -22,7 +18,7 @@ def test_family_database_correct():
             "name": "The Family",
             "images": ["http://localhost"],
             "members": {
-                0: {
+                "0": {
                     "name": "Person",
                     "url": "http://localhost",
                 }
@@ -35,11 +31,12 @@ def test_family_database_correct():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("api/families/random")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_family_object_not_found():
+@pytest.mark.integration
+def test_family_object_not_found(client):
     """Test A Not Found Response in Random Family Endpoint."""
     fake_response = {"error": "Family not found", "status": "Not Found"}
     with patch(
@@ -47,11 +44,12 @@ def test_family_object_not_found():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("api/families/random")
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_family_database_not_available():
+@pytest.mark.integration
+def test_family_database_not_available(client):
     """Test A Not Available Response in Random Family Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -62,5 +60,5 @@ def test_family_database_not_available():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("api/families/random")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response

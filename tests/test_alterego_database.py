@@ -6,15 +6,11 @@ This Module define the tests to the responses in alter ego databse.
 
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
-from requests import RequestException
-
-from src.main import app
-
-client = TestClient(app)
+import pytest
 
 
-def test_alterego_database_correct():
+@pytest.mark.integration
+def test_alterego_database_correct(client):
     """Test A Correct Response in Alter Ego Endpoint."""
     fake_response = {
         "alterego": {
@@ -33,11 +29,12 @@ def test_alterego_database_correct():
     ) as databse_response:
         databse_response.return_value = fake_response
         response = client.get("/api/characters/1/alteregos/1")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_alterego_object_not_found():
+@pytest.mark.integration
+def test_alterego_object_not_found(client):
     """Test A Not Found Response in Alter Ego Endpoint."""
     fake_response = {"error": "Alter Ego not found", "status": "Not Found"}
     with patch(
@@ -45,11 +42,12 @@ def test_alterego_object_not_found():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/characters/1/alteregos/1")
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_alterego_database_not_available():
+@pytest.mark.integration
+def test_alterego_database_not_available(client):
     """Test A Not Available Response in Alter Ego Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -60,11 +58,12 @@ def test_alterego_database_not_available():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/characters/1/alteregos/1")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response
 
 
-def test_all_alteregos_database_correct():
+@pytest.mark.integration
+def test_all_alteregos_database_correct(client):
     """Test a correct response in complete Response in Alter Ego Endpoint."""
     fake_response = {
         "0": {
@@ -89,11 +88,12 @@ def test_all_alteregos_database_correct():
     ) as databse_response:
         databse_response.return_value = fake_response
         response = client.get("/api/characters/42/alteregos")
-        if response.status_code != 200:
-            raise RequestException("Expected Found Response")
+        assert response.status_code == 200
+        assert response.json() == fake_response
 
 
-def test_all_alteregos_object_not_found():
+@pytest.mark.integration
+def test_all_alteregos_object_not_found(client):
     """Test a not found response in complete Response in Alter Ego Endpoint."""
     fake_response = {"error": "Alter Egos not found", "status": "Not Found"}
     with patch(
@@ -101,11 +101,12 @@ def test_all_alteregos_object_not_found():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/characters/42/alteregos")
-        if response.status_code != 404:
-            raise RequestException("Expected Not Found Response")
+        assert response.status_code == 404
+        assert response.json() == fake_response
 
 
-def test_all_alteregos_database_not_available():
+@pytest.mark.integration
+def test_all_alteregos_database_not_available(client):
     """Test a not available response in complete Response in Alter Ego Endpoint."""
     fake_response = {
         "error": "Database not available",
@@ -116,5 +117,5 @@ def test_all_alteregos_database_not_available():
     ) as database_response:
         database_response.return_value = fake_response
         response = client.get("/api/characters/42/alteregos")
-        if response.status_code != 500:
-            raise RequestException("Expected Not Available Response")
+        assert response.status_code == 500
+        assert response.json() == fake_response
