@@ -42,11 +42,11 @@ nav.navegation_menu {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.75rem 2rem;
+        padding: 0 2rem;
         position: sticky;
         top: 0;
         z-index: 100;
-        height: auto;
+        height: 60px;
         width: 100%;
 }
 
@@ -62,12 +62,13 @@ a.menu_logo {
         align-items: center;
         text-decoration: none;
         width: auto;
-        height: auto;
+        height: 100%;
 }
 
 #logo {
-        height: 40px;
+        height: 75%;
         width: auto;
+        display: block;
 }
 
 a.menu_item {

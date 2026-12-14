@@ -6,7 +6,7 @@
 
 @media screen and (min-width: 1024px) {
         nav.navegation_menu {
-                padding: 0.85rem 4rem;
+                padding: 0 4rem;
         }
 
         .hero_section {
