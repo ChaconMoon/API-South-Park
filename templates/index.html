@@ -1,55 +1,53 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/styles/global/global_index_styles.css?v=1.1">
         <link rel="stylesheet" href="/styles/global/global_website_fonts.css?v=1.1">
-        <link rel="stylesheet" href="/styles/desktop/desktop_index_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/desktop/global_desktop_styles.css?v=1.3">
-        <link rel="stylesheet" href="/styles/tablet/global_tablet_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/tablet/tablet_index_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/mobile/mobile_index_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/mobile/global_mobile_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/small_mobiles/global_small_mobiles_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/small_mobiles/small_mobile_index_styles.css?v=1.1">
+        <link rel="stylesheet" href="/styles/global/global_index_styles.css?v=2.0">
+        <link rel="stylesheet" href="/styles/desktop/desktop_index_styles.css?v=2.0">
         <script src="./javascript/main.js" defer></script>
-        <title>
-                South Park API (Develop Version)
-        </title>
-        <nav class="navegation_menu">
-                <a href="/" class="menu_logo">
-                        <img id="logo" src="/img/website/logo.png" alt="logo">
-                </a>
-                <a href="#" class="menu_item">About</a>
-                <a href="/api/redoc" class="menu_item">Docs</a>
-                <a href="#" class="menu_item">Status</a>
-        </nav>
+        <title>South Park API</title>
 </head>
 
 <body>
-        <a href="/changelog/Version_0.10" id="version_text">Version 0.10<br>(The L Update)</a>
-        <h1 class="main_title">
-                A RESTful API of the universe of South Park
-        </h1>
-        <h3 class="developer">
-                {This website is static; it was originally created using the API but has been made static to minimize
-                server load. This server is running with 0.5GB of RAM.}
-        </h3>
-        <div class="web_menu">
-                <a class="menu_link" href="https://github.com/ChaconMoon/API-South-Park">
-                        <div class="menu_button internal_button" id="menu_button_1">GitHub</div>
+        <nav class="navegation_menu">
+                <a href="/" class="menu_logo">
+                        <img id="logo" src="/img/website/logo.png" alt="South Park API Logo">
                 </a>
-                <a class="menu_link" href="/blog/1">
-                        <div class="menu_button internal_button" id="menu_button_2">Dev Blog</div>
-                </a>
-                <a class="menu_link">
-                        <div class="menu_button internal_button" id="menu_button_3">Quickstart</div>
-                </a>
-                <a class="menu_link" href="/changelog/">
-                        <div class="menu_button internal_button" id="menu_button_4">Changelog</div>
-                </a>
-        </div>
+                <div class="nav_links_group">
+                        <a href="#footer_what_is_this" class="menu_item">About</a>
+                        <a href="/api/redoc" class="menu_item">Docs</a>
+                        <a href="/api/" class="menu_item">Status</a>
+                </div>
+        </nav>
+
+        <section class="hero_section">
+                <a href="/changelog/Version_0.10" id="version_text">Version 0.10 · The L Update</a>
+                <h1 class="main_title">
+                        A RESTful API of the universe of South Park
+                </h1>
+                <h3 class="developer">
+                        Static showcase powered by FastAPI &amp; PostgreSQL — designed to stay lightweight and fast.
+                </h3>
+
+                <div class="web_menu">
+                        <a class="menu_link" href="https://github.com/ChaconMoon/API-South-Park">
+                                <div class="menu_button internal_button" id="menu_button_1">GitHub</div>
+                        </a>
+                        <a class="menu_link" href="/blog/1">
+                                <div class="menu_button internal_button" id="menu_button_2">Dev Blog</div>
+                        </a>
+                        <a class="menu_link" href="/api/redoc">
+                                <div class="menu_button internal_button" id="menu_button_3">Quickstart</div>
+                        </a>
+                        <a class="menu_link" href="/changelog/">
+                                <div class="menu_button internal_button" id="menu_button_4">Changelog</div>
+                        </a>
+                </div>
+        </section>
+
         <div class="change_submenu_buttons">
                 <a onclick="display_iframe_grid('characters')">
                         <div class="submenu_button internal_button" id="submenu_button_1">Characters</div>
@@ -76,28 +74,26 @@
                         <div class="submenu_button internal_button" id="submenu_button_8">Specials</div>
                 </a>
         </div>
-        <div id="iframe_container">
-                <img src="/img/website/API_Loading.gif" id="loading_bar">
-        </div>
-        <div>
-                <h1 id="try_example">Try it (W.I.P)</h1>
-        </div>
-        <pre>
-        <code id="json_response">
-        {{ example_api_response | safe}}
-        </code>
-        </pre>
 
-</body>
-<footer>
-        <div id="footer_what_is_this">
-                <h1>What is this?</h1>
-                <p>
-                        his project is a RESTful API made with FastAPI connected to a database that contains a complete
-                        collection of information about the TV Show South Park
-                </p>
+        <div id="iframe_container">
+                <img src="/img/website/API_Loading.gif" id="loading_bar" alt="Loading...">
         </div>
-        {{footer | safe}}
-</footer>
+
+        <section class="try_section">
+                <h1 id="try_example">Try it (GET /api/characters/100)</h1>
+                <pre><code id="json_response">{{ example_api_response | safe }}</code></pre>
+        </section>
+
+        <footer>
+                <div id="footer_what_is_this">
+                        <h1>What is this?</h1>
+                        <p>
+                                This project is a RESTful API made with FastAPI connected to a database that contains a complete
+                                collection of information about the TV Show South Park.
+                        </p>
+                </div>
+                {{footer | safe}}
+        </footer>
+</body>
 
 </html>

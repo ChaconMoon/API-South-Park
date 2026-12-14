@@ -1,32 +1,338 @@
 /**
         CSS File Written By Carlos Chacón
         
-        Give Style to the Global elements in the Website Index
+        Propuesta 1: "Night in South Park" (Global Dark Theme for Index)
 **/
+
+:root {
+        --bg-primary: #0d1117;
+        --bg-surface: #161b22;
+        --bg-elevated: #1c2128;
+        --border-subtle: #30363d;
+        --text-primary: #e6edf3;
+        --text-secondary: #8b949e;
+
+        /* South Park Boys Accent Palette */
+        --stan-color: #3b82f6;
+        --kyle-color: #5ac829;
+        --cartman-color: #dc2444;
+        --kenny-color: #fa6617;
+}
+
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+
+html,
+body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: "OpenSans-Regular", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+}
+
+/* Navbar */
+nav.navegation_menu {
+        background-color: rgba(22, 27, 34, 0.9);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-subtle);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: auto;
+        width: 100%;
+}
+
+.nav_links_group {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+}
+
+a.menu_logo {
+        background-color: transparent;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        width: auto;
+        height: auto;
+}
+
+#logo {
+        height: 40px;
+        width: auto;
+}
+
+a.menu_item {
+        background-color: transparent;
+        color: var(--text-secondary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.95rem;
+        text-decoration: none;
+        width: auto;
+        height: auto;
+        padding: 0.4rem 0.75rem;
+        border-radius: 8px;
+        transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a.menu_item:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-elevated);
+}
+
+/* Hero Section */
+.hero_section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 2rem;
+        text-align: center;
+}
+
+#version_text {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.85rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 999px;
+        text-decoration: none;
+        margin: 0 0 1.25rem;
+        width: auto;
+        line-height: 1.4;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+#version_text:hover {
+        border-color: var(--kenny-color);
+        transform: translateY(-1px);
+}
+
+#version_text br {
+        display: none;
+}
+
+h1.main_title {
+        font-family: "Waffle-Soft", "OpenSans-Bold", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        color: var(--text-primary);
+        margin: 0 auto 1rem;
+        letter-spacing: 0.5px;
+        line-height: 1.15;
+}
+
+h3.developer {
+        font-family: "OpenSans-Regular", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--text-secondary);
+        max-width: 720px;
+        margin: 0 auto 2rem;
+}
+
+/* 4 Main Character-Accent Action Cards */
+div.web_menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 1rem;
+        max-width: 860px;
+        margin: 0 auto 2.5rem;
+}
+
+a.menu_link {
+        text-decoration: none;
+}
+
+div.menu_button {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-top-width: 4px;
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.05rem;
+        padding: 1rem 1.25rem;
+        text-align: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+div.menu_button:hover {
+        transform: translateY(-3px);
+        background-color: var(--bg-elevated);
+}
+
 #menu_button_1 {
-        background-color: #a0665a;
+        background-color: var(--bg-surface);
+        border-top-color: var(--stan-color);
+}
+#menu_button_1:hover {
+        box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
 }
 
 #menu_button_2 {
-        background-color: #5ac829;
+        background-color: var(--bg-surface);
+        border-top-color: var(--kyle-color);
+}
+#menu_button_2:hover {
+        box-shadow: 0 8px 24px rgba(90, 200, 41, 0.18);
 }
 
 #menu_button_3 {
-        background-color: #dc2444;
+        background-color: var(--bg-surface);
+        border-top-color: var(--cartman-color);
+}
+#menu_button_3:hover {
+        box-shadow: 0 8px 24px rgba(220, 36, 68, 0.18);
 }
 
 #menu_button_4 {
-        background-color: #fa6617;
+        background-color: var(--bg-surface);
+        border-top-color: var(--kenny-color);
+}
+#menu_button_4:hover {
+        box-shadow: 0 8px 24px rgba(250, 102, 23, 0.18);
 }
 
 .internal_button {
         cursor: pointer;
 }
 
-.footer_link {
-        color: blue;
+/* Explorer Submenu Pills */
+div.change_submenu_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.6rem;
+        max-width: 1100px;
+        margin: 0 auto 1.25rem;
+        padding: 0 1rem;
 }
 
-* {
-        margin: 0;
+div.submenu_button {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 999px;
+        color: var(--text-secondary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.9rem;
+        padding: 0.5rem 1.15rem;
+        width: auto;
+        height: auto;
+        transition: all 0.2s ease;
+}
+
+div.submenu_button:hover {
+        color: var(--text-primary);
+        border-color: var(--stan-color);
+        background-color: var(--bg-elevated);
+}
+
+/* Iframe Explorer Container */
+#iframe_container {
+        width: 94%;
+        max-width: 1520px;
+        margin: 0 auto 3rem;
+        padding: 0 1rem;
+}
+
+#iframe_card_container {
+        display: block;
+        width: 100%;
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        background-color: var(--bg-surface);
+}
+
+#loading_bar {
+        display: block;
+        margin: 3rem auto;
+        width: 180px;
+        border-radius: 12px;
+}
+
+/* Try It Code Block */
+.try_section {
+        max-width: 1000px;
+        margin: 0 auto 4rem;
+        padding: 0 1.5rem;
+}
+
+#try_example {
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.75rem;
+        color: var(--text-primary);
+        text-align: center;
+        margin-bottom: 1rem;
+}
+
+.try_section pre {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 14px;
+        padding: 1.25rem 1.5rem;
+        overflow-x: auto;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+#json_response {
+        background-color: transparent;
+        color: #79c0ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        display: block;
+        width: 100%;
+}
+
+/* Footer */
+footer {
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        border-radius: 0;
+        text-align: left;
+}
+
+footer h1 {
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 0.6rem;
+}
+
+footer p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+}
+
+#footer_what_is_this,
+#licence {
+        max-width: 440px;
+        width: 100%;
+}
+
+.footer_link {
+        color: var(--stan-color);
+        text-decoration: none;
+}
+
+.footer_link:hover {
+        text-decoration: underline;
 }
