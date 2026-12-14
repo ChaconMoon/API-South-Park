@@ -58,7 +58,7 @@ The alter egos of the characters of the show: **105 records** __(Updated at: 14/
 
 The episodes of the show: **337 records** __(Updated at: 14/12/2026 [City Endings S29E05])__
 
-The families of the show: **94 records** __(Updated at: 14/12/2026 [Table in progress])__
+The families of the show: **95 records** __(Updated at: 14/12/2026 [Table in progress])__
 
 The South Park games / videogames: **33 records** __(Updated at: 15/09/2025 [South Park: Snow Day])__
 
