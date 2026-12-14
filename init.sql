@@ -1792,7 +1792,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1086	Lieutenant Nelson	\N	\N	\N	\N	144	{/img/characters/show/Lieutenant_Nelson.png}	f
 1087	Kimberly Denise Jones	\N	July 11th	52	\N	115	{/img/characters/show/Lil_Kim.png}	t
 1088	Lil' Sheep	\N	\N	\N	\N	115	{/img/characters/show/Lil_Sheep.png}	f
-1089	Linda Cotner	\N	\N	\N	\N	64	{/img/characters/show/Linda_Cotner.png}	f
+1089	Linda Cotner	94	\N	\N	\N	64	{/img/characters/show/Linda_Cotner.png}	f
 1090	Linda Triscotti	\N	\N	\N	{"Roman Catholic"}	151	{/img/characters/show/Linda_Triscotti.png}	f
 1091	Lionel Barrymore	\N	April 28th	76	{"Roman Catholic"}	29	{/img/characters/show/Lionel_Barrymore.png}	t
 1092	Lisa Berger	\N	\N	9	\N	228	{/img/characters/show/Lisa_Berger.png}	f
@@ -2616,6 +2616,7 @@ COPY public.families (id, name, images) FROM stdin;
 91	The Turners	{img/families/Tommy_Sally_Family.png}
 92	The Drodys	{img/families/The_Drodys.png}
 93	The Meyers	{img/families/The_Meyers.png}
+94	The Cotners	{img/families/The_Cotners.png}
 \.
 
 
