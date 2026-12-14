@@ -5,7 +5,7 @@ Changes in Version 0.10
 
 ## New Characters {.blog_title}
 
-Added **55** new characters (IDs `1056` to `1110`: 54 starting with **L** plus [Airport Girl ("Mysterion Rises") (/api/characters/1110)](/api/characters/1110)) and **3** new families ([The Meyers (/api/families/93)](/api/families/93), [The Cotners (/api/families/94)](/api/families/94), and [The Triscottis (/api/families/95)](/api/families/95)), along with their character images:
+Added **55** new characters (IDs `1056` to `1110`: 54 starting with **L** plus [Airport Girl ("Mysterion Rises") (/api/characters/1110)](/api/characters/1110)) and **4** new families ([The Meyers (/api/families/93)](/api/families/93), [The Cotners (/api/families/94)](/api/families/94), [The Triscottis (/api/families/95)](/api/families/95), and [The Griffins (/api/families/96)](/api/families/96)), along with their character images:
 
 - Characters from [Lady Gaga (/api/characters/1056)](/api/characters/1056) to [Luke Skywalker (/api/characters/1109)](/api/characters/1109), plus [Airport Girl ("Mysterion Rises") (/api/characters/1110)](/api/characters/1110).
 - **Note:** [Laughing Baby (/api/characters/1065)](/api/characters/1065) is set to age `2` (matching their in-show appearance rather than their real-life age).

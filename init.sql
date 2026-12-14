@@ -961,7 +961,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 387	Brian ("Free Willzyx")	\N	\N	\N	\N	138	{/img/characters/show/Brian_Willzyx.png}	f
 388	Brian ("The Losing Edge")	\N	\N	\N	\N	130	{/img/characters/show/Brian_The_Losing_Edge.png}	f
 390	Brian Boyant	\N	\N	\N	\N	265	{/img/characters/show/Brian_Boyant.png}	f
-392	Brian Griffin	\N	\N	8	\N	142	{/img/characters/show/Brian_Griffin.png}	t
+392	Brian Griffin	96	\N	8	\N	142	{/img/characters/show/Brian_Griffin.png}	t
 393	Brian Jeffries	\N	\N	\N	\N	157	{/img/characters/show/Brian_Jeffries.png}	f
 394	Brian Thompson-Jarvis	\N	\N	\N	\N	141	{/img/characters/show/Brian_Thompson-Jarvis.png}	f
 398	Brobee	\N	\N	\N	\N	242	{/img/characters/show/Brobee.png}	f
@@ -1802,7 +1802,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1096	Logger with Blue Overalls	\N	\N	\N	\N	32	{/img/characters/show/Logger_with_Blue_Overalls.png}	f
 1097	Logger with Blue Pants	\N	\N	\N	\N	118	{/img/characters/show/Logger_with_Blue_Pants.png}	f
 1098	Logger with Brown Coat	\N	\N	\N	\N	32	{/img/characters/show/Logger_with_Brown_Coat.png}	f
-1099	Lois Griffin	\N	\N	43	{"Roman Catholic"}	142	{/img/characters/show/Lois_Griffin.png}	f
+1099	Lois Griffin	96	\N	43	{"Roman Catholic"}	142	{/img/characters/show/Lois_Griffin.png}	t
 1100	Lola Paxton	\N	\N	10	\N	42	{/img/characters/show/Lola.png}	f
 1101	Lolly the Candy Man	\N	\N	\N	\N	91	{/img/characters/show/Lolly_the_Candy_Man.png}	f
 1102	Lonelygirl15	\N	April 26th	39	\N	171	{/img/characters/show/Lonelygirl15.png}	t
@@ -2618,6 +2618,7 @@ COPY public.families (id, name, images) FROM stdin;
 93	The Meyers	{img/families/The_Meyers.png}
 94	The Cotners	{img/families/The_Cotners.png}
 95	The Triscottis	{img/families/The_Triscottis.png}
+96	The Griffins	{img/families/The_Griffins.png}
 \.
 
 
