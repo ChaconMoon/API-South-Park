@@ -1768,7 +1768,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1062	Larry	\N	\N	\N	\N	106	{/img/characters/show/Larry_Grey_Dawn.png}	f
 1063	Larry	\N	\N	\N	\N	31	{/img/characters/show/Larry_Prehistoric_Ice_Man.png}	f
 1064	Larry King	\N	November 19th	87	{Agnostic}	98	{/img/characters/show/Larry_King.png}	t
-1065	Laughing Baby	\N	April 9th	20	\N	171	{/img/characters/show/Laughing_Baby.png}	t
+1065	Laughing Baby	\N	April 9th	2	\N	171	{/img/characters/show/Laughing_Baby.png}	t
 1066	Laura	\N	\N	\N	\N	132	{/img/characters/show/Laura.png}	f
 1067	Laura Bush	\N	November 4th	80	{"United Methodist"}	68	{/img/characters/show/Laura_Bush.png}	t
 1068	Laura Jones	\N	\N	\N	\N	78	{/img/characters/show/Laura_Jones.png}	f

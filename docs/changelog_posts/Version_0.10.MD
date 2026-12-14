@@ -8,6 +8,7 @@ Changes in Version 0.10
 Added **54** new characters starting with **L** (IDs `1056` to `1109`), along with their character images:
 
 - Characters from [Lady Gaga (/api/characters/1056)](/api/characters/1056) to [Luke Skywalker (/api/characters/1109)](/api/characters/1109).
+- **Note:** [Laughing Baby (/api/characters/1065)](/api/characters/1065) is set to age `2` (matching their in-show appearance rather than their real-life age).
 
 ## Bug Fixes {.blog_title}
 
