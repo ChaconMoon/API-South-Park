@@ -1,5 +1,8 @@
 function sendHeightToParent() {
-        const height = document.body.scrollHeight;
+        const height = Math.max(
+                document.body ? document.body.scrollHeight : 0,
+                document.documentElement.scrollHeight
+        );
         window.parent.postMessage({
                 type: 'resize',
                 height: height
@@ -17,6 +20,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 attributes: true,
                 childList: true,
                 subtree: true
+        });
+
+        // Re-measure whenever layout size changes (e.g. images or fonts finish loading)
+        if (typeof ResizeObserver !== 'undefined') {
+                const resizeObserver = new ResizeObserver(sendHeightToParent);
+                resizeObserver.observe(document.documentElement);
+                if (document.body) {
+                        resizeObserver.observe(document.body);
+                }
+        }
+
+        // Also re-measure when each image loads
+        document.querySelectorAll('img').forEach((img) => {
+                if (!img.complete) {
+                        img.addEventListener('load', sendHeightToParent);
+                        img.addEventListener('error', sendHeightToParent);
+                }
         });
 });
 
