@@ -1770,7 +1770,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1064	Larry King	\N	November 19th	87	{Agnostic}	98	{/img/characters/show/Larry_King.png}	t
 1065	Laughing Baby	\N	April 9th	2	\N	171	{/img/characters/show/Laughing_Baby.png}	t
 1066	Laura	\N	\N	\N	\N	132	{/img/characters/show/Laura.png}	f
-1067	Laura Bush	\N	November 4th	80	{"United Methodist"}	68	{/img/characters/show/Laura_Bush.png}	t
+1067	Laura Bush	76	November 4th	80	{"United Methodist"}	68	{/img/characters/show/Laura_Bush.png}	t
 1068	Laura Jones	\N	\N	\N	\N	78	{/img/characters/show/Laura_Jones.png}	f
 1069	"Lava and You" Boys	\N	\N	\N	\N	3	{/img/characters/show/Lava_and_You_Boys.png}	f
 1070	Lava and You Narrator	\N	\N	\N	\N	3	{/img/characters/show/Lava_and_You_Narrator.png}	f
