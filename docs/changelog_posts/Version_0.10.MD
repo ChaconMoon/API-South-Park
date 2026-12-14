@@ -12,6 +12,7 @@ Added **55** new characters (IDs `1056` to `1110`: 54 starting with **L** plus [
 - **Note:** [The Cotners (/api/families/94)](/api/families/94) currently includes [Linda Cotner (/api/characters/1089)](/api/characters/1089); **Mark Cotner** will be linked to this family in the upcoming **M Update**.
 - **Note:** [The Triscottis (/api/families/95)](/api/families/95) currently includes [Linda Triscotti (/api/characters/1090)](/api/characters/1090); **Mr. and Mrs. Triscotti** will be linked to this family in the upcoming **M Update**.
 - **Note:** [The Paxtons (/api/families/97)](/api/families/97) currently includes [Lola Paxton (/api/characters/1100)](/api/characters/1100); **Mrs. Paxton** will be linked to this family in the upcoming **M Update**.
+- **Note:** [Skywalker-Solo Family (/api/families/98)](/api/families/98) currently uses `img/families/No_Family_Placeholder.png` as a temporary placeholder image because **Kylo Ren** and **Luke Skywalker** do not appear together in the show.
 
 ## Bug Fixes {.blog_title}
 

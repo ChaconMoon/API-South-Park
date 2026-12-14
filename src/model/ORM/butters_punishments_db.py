@@ -3,6 +3,7 @@ Module writted by Carlos Chacón.
 
 Define the ButtersPunishments table model.
 """
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Column, ForeignKey, Integer, Text
@@ -12,6 +13,8 @@ from src.controller.database_base import Base
 
 if TYPE_CHECKING:
     from src.model.ORM.episode_db import EpisodeDB  # noqa: F401
+
+
 class ButtersPunishmentsDB(Base):
     """
     Contain a ButtersPunishments model from the Postgress database.

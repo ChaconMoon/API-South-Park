@@ -2620,7 +2620,7 @@ COPY public.families (id, name, images) FROM stdin;
 95	The Triscottis	{img/families/The_Triscottis.png}
 96	The Griffins	{img/families/The_Griffins.png}
 97	The Paxtons	{img/families/The_Paxtons.png}
-98	Skywalker-Solo Family	{img/families/Skywalker_Solo_Family.png}
+98	Skywalker-Solo Family	{img/families/No_Family_Placeholder.png}
 \.
 
 

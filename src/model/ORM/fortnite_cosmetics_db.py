@@ -4,7 +4,6 @@ Module writted by Carlos Chacón.
 Define the FortniteCosmeticsRarity table model.
 """
 
-
 from sqlalchemy import Column, ForeignKey, Integer, Text
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
@@ -40,16 +39,8 @@ class FortniteCosmeticDB(Base):
 
     id = Column(Integer, primary_key=True)
     name = Column(Text, nullable=False, unique=True)
-    type = Column(
-        Integer,
-        ForeignKey("fortnite_cosmetic_types.id"),
-        nullable=False
-    )
-    rarity = Column(
-        Integer,
-        ForeignKey("fortnite_cosmetic_rarities.id"),
-        nullable=False
-    )
+    type = Column(Integer, ForeignKey("fortnite_cosmetic_types.id"), nullable=False)
+    rarity = Column(Integer, ForeignKey("fortnite_cosmetic_rarities.id"), nullable=False)
     price = Column(Integer, nullable=True)
     images = Column(ARRAY(Text))
     notes = Column(Text, nullable=True)
