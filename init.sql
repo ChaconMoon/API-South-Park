@@ -1803,7 +1803,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1097	Logger with Blue Pants	\N	\N	\N	\N	118	{/img/characters/show/Logger_with_Blue_Pants.png}	f
 1098	Logger with Brown Coat	\N	\N	\N	\N	32	{/img/characters/show/Logger_with_Brown_Coat.png}	f
 1099	Lois Griffin	96	\N	43	{"Roman Catholic"}	142	{/img/characters/show/Lois_Griffin.png}	t
-1100	Lola Paxton	\N	\N	10	\N	42	{/img/characters/show/Lola.png}	f
+1100	Lola Paxton	97	\N	10	\N	42	{/img/characters/show/Lola.png}	f
 1101	Lolly the Candy Man	\N	\N	\N	\N	91	{/img/characters/show/Lolly_the_Candy_Man.png}	f
 1102	Lonelygirl15	\N	April 26th	39	\N	171	{/img/characters/show/Lonelygirl15.png}	t
 1103	Loogie	\N	\N	10	\N	49	{/img/characters/show/Loogie.png}	t
@@ -2619,6 +2619,7 @@ COPY public.families (id, name, images) FROM stdin;
 94	The Cotners	{img/families/The_Cotners.png}
 95	The Triscottis	{img/families/The_Triscottis.png}
 96	The Griffins	{img/families/The_Griffins.png}
+97	The Paxtons	{img/families/The_Paxtons.png}
 \.
 
 
