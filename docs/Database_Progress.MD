@@ -20,7 +20,7 @@ This Markdown docemnts shows the progress of the data in the database:
 
 ## Families
 
-<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=97%20/%20??">
+<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=98%20/%20??">
 
 ## Characters
 

@@ -1737,7 +1737,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1046	Kurt Loder	\N	May 5th	80	\N	51	{/img/characters/show/Kurt_Loder.png}	t
 1045	Kurt Fuller	\N	September 16th	72	{Jewish}	68	{/img/characters/show/Karl_Fuller.png}	t
 1044	Kurt Cobain Hologram	\N	February 20th	27	{Atheism}	257	{/img/characters/show/Kurt_Cobain.png}	f
-1048	Kylo Ren	\N	\N	\N	\N	199	{/img/characters/show/Kylo_Ren.png}	t
+1048	Kylo Ren	98	\N	\N	\N	199	{/img/characters/show/Kylo_Ren.png}	t
 1043	Ku Klux Klan	\N	\N	\N	\N	7	{/img/characters/show/Kkk.png}	t
 1042	Krypto the Superdog	\N	\N	\N	\N	323	{/img/characters/show/Krypto_Super_Dog.png}	t
 1041	Kristi Noem	\N	November 30th	54	\N	323	{/img/characters/show/Kristi_Noem.png}	t
@@ -1812,7 +1812,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1106	Lucy van Pelt	\N	\N	\N	\N	65	{/img/characters/show/Lucy_van_Pelt.png}	t
 1107	Luiz Inácio Lula da Silva	\N	October 27th	81	{"Roman Catholic"}	187	{/img/characters/show/Luiz_Inacio_Lula_da_Silva.png}	t
 1108	Luke Covina	\N	\N	9	\N	230	{/img/characters/show/Luke_Covina.png}	f
-1109	Luke Skywalker	\N	\N	\N	{Jedi}	163	{/img/characters/show/Luke_Skywalker.png}	f
+1109	Luke Skywalker	98	\N	\N	{Jedi}	163	{/img/characters/show/Luke_Skywalker.png}	t
 1110	Airport Girl ("Mysterion Rises")	93	\N	\N	\N	207	{/img/characters/show/Airport_Girl_Blonde.png,/img/characters/show/Airport_Girl_Brunette.png}	f
 \.
 
@@ -2620,6 +2620,7 @@ COPY public.families (id, name, images) FROM stdin;
 95	The Triscottis	{img/families/The_Triscottis.png}
 96	The Griffins	{img/families/The_Griffins.png}
 97	The Paxtons	{img/families/The_Paxtons.png}
+98	Skywalker-Solo Family	{img/families/Skywalker_Solo_Family.png}
 \.
 
 
