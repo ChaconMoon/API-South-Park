@@ -54,5 +54,9 @@ class FortniteCosmeticDB(Base):
     images = Column(ARRAY(Text))
     notes = Column(Text, nullable=True)
 
-    type_ref = relationship("FortniteCosmeticTypesDB", back_populates="cosmetics_with_type")
-    rarity_ref = relationship("FortniteCosmeticsRarityDB", back_populates="cosmetics_with_rarity")
+    type_ref = relationship(
+        "FortniteCosmeticTypesDB", back_populates="cosmetics_with_type"
+    )
+    rarity_ref = relationship(
+        "FortniteCosmeticsRarityDB", back_populates="cosmetics_with_rarity"
+    )

@@ -3,8 +3,6 @@ Module writted by Carlos Chacón.
 
 Define the methods used to the miscellaneous endpoints.
 """
-from fastapi.responses import JSONResponse
-
 from src.controller.database_connection import get_database_session
 from src.model.butters_punishments import ButtersPunishments
 from src.model.ORM.butters_punishments_db import ButtersPunishmentsDB

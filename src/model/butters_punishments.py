@@ -2,8 +2,8 @@
 Moduele written by Carlos Chacón.
 
 Define the ButtersPunishments data model used to represent Butters' punishments
-in the API responses. Each ButtersPunishments instance contains information about a specific
-punishment including its ID, episode number, and reason for punishment.
+in the API responses. Each ButtersPunishments instance contains information about a
+specific punishment including its ID, episode number, and reason for punishment.
 """
 
 from pydantic import BaseModel
