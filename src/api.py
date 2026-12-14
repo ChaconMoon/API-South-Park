@@ -52,13 +52,13 @@ __(Updated at: 15/09/2025 [South Park The 25th Anniversary Concert])__
 
 The albums of the show: **6 records** __(Updated at: 15/09/2025 [South Park The 25th Anniversary Concert])__
 
-The characters of the TV Show: **1109 records** __(Updated at: 14/12/2026 [The L Update])__
+The characters of the TV Show: **1110 records** __(Updated at: 14/12/2026 [The L Update])__
 
 The alter egos of the characters of the show: **105 records** __(Updated at: 14/12/2026 [Missing: Dougie / General Disarray and Mr. Slave])__
 
 The episodes of the show: **337 records** __(Updated at: 14/12/2026 [City Endings S29E05])__
 
-The families of the show: **92 records** __(Updated at: 14/12/2026 [Table in progress])__
+The families of the show: **93 records** __(Updated at: 14/12/2026 [Table in progress])__
 
 The South Park games / videogames: **33 records** __(Updated at: 15/09/2025 [South Park: Snow Day])__
 

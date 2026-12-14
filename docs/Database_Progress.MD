@@ -20,11 +20,11 @@ This Markdown docemnts shows the progress of the data in the database:
 
 ## Families
 
-<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=92%20/%20??">
+<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=93%20/%20??">
 
 ## Characters
 
-<img src="https://progress-bar.xyz/60/?style=for-the-badge&width=200&title=1109%20/%201856">
+<img src="https://progress-bar.xyz/60/?style=for-the-badge&width=200&title=1110%20/%201856">
 
 ## Episodes 
 
