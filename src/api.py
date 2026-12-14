@@ -52,17 +52,19 @@ __(Updated at: 15/09/2025 [South Park The 25th Anniversary Concert])__
 
 The albums of the show: **6 records** __(Updated at: 15/09/2025 [South Park The 25th Anniversary Concert])__
 
-The characters of the TV Show: **542 records** __(Updated at: 04/11/2025 [Table in progress])__
+The characters of the TV Show: **1109 records** __(Updated at: 14/12/2026 [The L Update])__
 
-The alter egos of the characters of the show: **100 records** __(Updated at: 15/09/2025 [Missing: Dougie / General Disarray and Mr. Slave])__
+The alter egos of the characters of the show: **105 records** __(Updated at: 14/12/2026 [Missing: Dougie / General Disarray and Mr. Slave])__
 
-The episodes of the show: **328 records** __(Updated at: 04/11/2025 [The Woman In The Hat S28E02])__
+The episodes of the show: **337 records** __(Updated at: 14/12/2026 [City Endings S29E05])__
 
-The families of the show: **67 records** __(Updated at: 04/11/2025 [Table in progress])__
+The families of the show: **92 records** __(Updated at: 14/12/2026 [Table in progress])__
 
 The South Park games / videogames: **33 records** __(Updated at: 15/09/2025 [South Park: Snow Day])__
 
 The Paramount + specials: **7 records** __(Update at: 15/09/2025 [They won't make more specials, database table finished])__
+
+The Kenny deaths of the TV Show: **101 records** __(Updated at: 14/12/2026 [The Kenny Deaths Update])__
 """  # noqa: E501
 
 # API Tags - Define and document endpoint categories
@@ -88,7 +90,7 @@ app = FastAPI(
     title="South Park API",
     description=description,
     summary="All the info that you need about South Park in one place",
-    version="0.1 public beta",
+    version="0.10.0",
     contact={
         "name": "Carlos Chacón",
         "url": "https://twitter.com/chaconmoon_dev",
