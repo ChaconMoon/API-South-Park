@@ -262,7 +262,7 @@ div.submenu_button:hover {
         border-radius: 12px;
 }
 
-/* Try It Code Block */
+/* Try It Collapsible Terminal Window */
 .try_section {
         max-width: 1000px;
         margin: 0 auto 4rem;
@@ -277,13 +277,174 @@ div.submenu_button:hover {
         margin-bottom: 1rem;
 }
 
-.try_section pre {
+.terminal_window {
         background-color: var(--bg-surface);
         border: 1px solid var(--border-subtle);
         border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.terminal_header {
+        background-color: var(--bg-elevated);
+        padding: 0.75rem 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal_dots {
+        display: flex;
+        gap: 7px;
+        flex-shrink: 0;
+}
+
+.t_dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+}
+.t_dot.red { background-color: var(--cartman-color); }
+.t_dot.orange { background-color: var(--kenny-color); }
+.t_dot.green { background-color: var(--kyle-color); }
+
+.request_bar {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        min-width: 240px;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        overflow: hidden;
+}
+
+.method_badge {
+        background-color: rgba(59, 130, 246, 0.15);
+        color: var(--stan-color);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 0.45rem 0.7rem;
+        border-right: 1px solid var(--border-subtle);
+}
+
+#custom_endpoint_input {
+        flex: 1;
+        background-color: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.88rem;
+        padding: 0.45rem 0.75rem;
+        outline: none;
+        min-width: 0;
+}
+
+#send_request_btn {
+        background-color: var(--stan-color);
+        color: #ffffff;
+        border: none;
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.85rem;
+        padding: 0.48rem 1rem;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+}
+
+#send_request_btn:hover {
+        opacity: 0.9;
+}
+
+.status_badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+        background-color: rgba(90, 200, 41, 0.15);
+        color: var(--kyle-color);
+        flex-shrink: 0;
+}
+
+.status_badge.error {
+        background-color: rgba(220, 36, 68, 0.15);
+        color: var(--cartman-color);
+}
+
+.status_badge.loading {
+        background-color: rgba(250, 102, 23, 0.15);
+        color: var(--kenny-color);
+}
+
+.terminal_summary {
+        padding: 0.6rem 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        background-color: var(--bg-surface);
+}
+
+.terminal_summary::-webkit-details-marker {
+        display: none;
+}
+
+.terminal_details[open] .terminal_summary {
+        border-bottom: 1px solid var(--border-subtle);
+}
+
+.terminal_toggle::before {
+        content: "Show JSON ▾";
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.82rem;
+        color: var(--text-secondary);
+}
+
+.terminal_details[open] .terminal_toggle::before {
+        content: "Hide JSON ▴";
+}
+
+.preset_hint {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+}
+
+.preset_btn {
+        background-color: var(--bg-elevated);
+        border: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.preset_btn:hover {
+        color: var(--text-primary);
+        border-color: var(--stan-color);
+}
+
+.try_section pre {
+        background-color: var(--bg-surface);
+        border: none;
+        border-radius: 0;
         padding: 1.25rem 1.5rem;
         overflow-x: auto;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        max-height: 460px;
+        margin: 0;
 }
 
 #json_response {

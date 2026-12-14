@@ -5,9 +5,9 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="/styles/global/global_website_fonts.css?v=1.1">
-        <link rel="stylesheet" href="/styles/global/global_index_styles.css?v=2.0">
-        <link rel="stylesheet" href="/styles/desktop/desktop_index_styles.css?v=2.0">
-        <script src="./javascript/main.js" defer></script>
+        <link rel="stylesheet" href="/styles/global/global_index_styles.css?v=2.3">
+        <link rel="stylesheet" href="/styles/desktop/desktop_index_styles.css?v=2.3">
+        <script src="./javascript/main.js?v=2.3" defer></script>
         <title>South Park API</title>
 </head>
 
@@ -80,8 +80,36 @@
         </div>
 
         <section class="try_section">
-                <h1 id="try_example">Try it (GET /api/characters/100)</h1>
-                <pre><code id="json_response">{{ example_api_response | safe }}</code></pre>
+                <h1 id="try_example">Try it</h1>
+                <div class="terminal_window">
+                        <div class="terminal_header">
+                                <div class="terminal_dots">
+                                        <span class="t_dot red"></span>
+                                        <span class="t_dot orange"></span>
+                                        <span class="t_dot green"></span>
+                                </div>
+                                <div class="request_bar">
+                                        <span class="method_badge">GET</span>
+                                        <input id="custom_endpoint_input" type="text" value="/api/characters/100"
+                                                placeholder="/api/characters/100" aria-label="API endpoint path">
+                                        <button id="send_request_btn" type="button" onclick="sendCustomRequest()">Send</button>
+                                </div>
+                                <span id="request_status" class="status_badge">200 OK</span>
+                        </div>
+                        <details class="terminal_details" id="try_terminal">
+                                <summary class="terminal_summary">
+                                        <span class="terminal_toggle"></span>
+                                        <span class="preset_hint">Try:
+                                                <button type="button" class="preset_btn" onclick="event.preventDefault(); setAndSendEndpoint('/api/characters/1')">/api/characters/1</button>
+                                                <button type="button" class="preset_btn" onclick="event.preventDefault(); setAndSendEndpoint('/api/episodes/1')">/api/episodes/1</button>
+                                                <button type="button" class="preset_btn" onclick="event.preventDefault(); setAndSendEndpoint('/api/families/1')">/api/families/1</button>
+                                                <button type="button" class="preset_btn" onclick="event.preventDefault(); setAndSendEndpoint('/api/characters?search=Stan')">/api/characters?search=Stan</button>
+                                                <button type="button" class="preset_btn" onclick="event.preventDefault(); setAndSendEndpoint('/api/episodes?search=Warcraft')">/api/episodes?search=Warcraft</button>
+                                        </span>
+                                </summary>
+                                <pre><code id="json_response">{{ example_api_response | safe }}</code></pre>
+                        </details>
+                </div>
         </section>
 
         <footer>

@@ -116,3 +116,66 @@ function create_loading_gif() {
         container.appendChild(newLoadingBar);
 
 }
+
+async function sendCustomRequest() {
+        const input = document.getElementById("custom_endpoint_input");
+        const codeEl = document.getElementById("json_response");
+        const statusEl = document.getElementById("request_status");
+        const detailsEl = document.getElementById("try_terminal");
+        if (!input || !codeEl || !statusEl) return;
+
+        let path = input.value.trim();
+        if (!path.startsWith("/")) {
+                path = "/" + path;
+        }
+        if (!path.startsWith("/api")) {
+                statusEl.textContent = "Invalid Path";
+                statusEl.className = "status_badge error";
+                codeEl.textContent = JSON.stringify({ error: "Only /api/... endpoints are supported." }, null, 4);
+                if (detailsEl) detailsEl.open = true;
+                return;
+        }
+
+        statusEl.textContent = "Loading...";
+        statusEl.className = "status_badge loading";
+        if (detailsEl) detailsEl.open = true;
+
+        try {
+                const res = await fetch(path);
+                statusEl.textContent = `${res.status} ${res.statusText || ""}`.trim();
+                statusEl.className = res.ok ? "status_badge" : "status_badge error";
+
+                const contentType = res.headers.get("content-type") || "";
+                if (contentType.includes("application/json")) {
+                        const data = await res.json();
+                        codeEl.textContent = JSON.stringify(data, null, 4);
+                } else {
+                        const text = await res.text();
+                        codeEl.textContent = text;
+                }
+        } catch (err) {
+                statusEl.textContent = "Network Error";
+                statusEl.className = "status_badge error";
+                codeEl.textContent = JSON.stringify({ error: String(err) }, null, 4);
+        }
+}
+
+function setAndSendEndpoint(path) {
+        const input = document.getElementById("custom_endpoint_input");
+        if (input) {
+                input.value = path;
+                sendCustomRequest();
+        }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+        const input = document.getElementById("custom_endpoint_input");
+        if (input) {
+                input.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter") {
+                                e.preventDefault();
+                                sendCustomRequest();
+                        }
+                });
+        }
+});
