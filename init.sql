@@ -1783,7 +1783,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1077	Leonardo DiCaprio	\N	November 11th	52	{Agnostic}	205	{/img/characters/show/Leonardo_DiCaprio.png}	t
 1078	Les Paul	\N	June 9th	94	{Judaism}	189	{/img/characters/show/Les_Paul.png}	t
 1079	Leslie	\N	\N	\N	\N	210	{/img/characters/show/Leslie.png}	f
-1080	Leslie	\N	\N	\N	\N	31	{/img/characters/show/Leslie_Prehistoric_Ice_Man.png}	f
+1080	Leslie ("Prehistoric Ice Man")	\N	\N	\N	\N	31	{/img/characters/show/Leslie_Prehistoric_Ice_Man.png}	f
 1081	Leslie Meyers	\N	\N	10	\N	136	{/img/characters/show/Leslie_Meyers.png}	f
 1082	Lester Holt	\N	March 8th	67	{"Church of Christ"}	270	{/img/characters/show/Lester_Holt.png}	t
 1083	Lexus Martin	\N	\N	9	\N	110	{/img/characters/show/Lexus_Martin.png}	f
