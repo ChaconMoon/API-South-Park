@@ -3008,7 +3008,7 @@ SELECT pg_catalog.setval('public.episodes_id_seq', 13, true);
 -- Name: family_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.family_id_seq', 71, true);
+SELECT pg_catalog.setval('public.family_id_seq', 98, true);
 
 
 --
