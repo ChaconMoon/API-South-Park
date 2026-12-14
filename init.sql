@@ -1810,7 +1810,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1104	Louis C.K.	\N	September 12th	59	{Catholic}	211	{/img/characters/show/Louis_C_K.png}	t
 1105	Lucy Harris	\N	May 1st	44	\N	108	{/img/characters/show/Lucy_Harris.png}	t
 1106	Lucy van Pelt	\N	\N	\N	\N	65	{/img/characters/show/Lucy_van_Pelt.png}	t
-1107	Luiz Inácio Lula da Silva	\N	October 27th	81	{"Roman Catholic"}	187	{/img/characters/show/Luiz_In_cio_Lula_da_Silva.png}	t
+1107	Luiz Inácio Lula da Silva	\N	October 27th	81	{"Roman Catholic"}	187	{/img/characters/show/Luiz_Inacio_Lula_da_Silva.png}	t
 1108	Luke Covina	\N	\N	9	\N	230	{/img/characters/show/Luke_Covina.png}	f
 1109	Luke Skywalker	\N	\N	\N	{Jedi}	163	{/img/characters/show/Luke_Skywalker.png}	f
 1110	Airport Girl ("Mysterion Rises")	93	\N	\N	\N	207	{/img/characters/show/Airport_Girl_Blonde.png,/img/characters/show/Airport_Girl_Brunette.png}	f
