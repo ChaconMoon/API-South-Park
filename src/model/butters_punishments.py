@@ -2,8 +2,8 @@
 Moduele written by Carlos Chacón.
 
 Define the ButtersPunishments data model used to represent Butters' punishments
-in the API responses. Each ButtersPunishments instance contains information about a specific
-punishment including its ID, episode number, and reason for punishment.
+in the API responses. Each ButtersPunishments instance contains information about a
+specific punishment including its ID, episode number, and reason for punishment.
 """
 
 from pydantic import BaseModel
@@ -30,6 +30,7 @@ class ButtersPunishments(BaseModel, ApiObject):
     id: int
     episode: str
     reason_of_punishment: str
+
     def toJSON(self, metadata: bool = False, total_results: int = 0) -> dict:
         """
         Convert the ButtersPunishments object to a JSON-compatible dictionary.
@@ -47,29 +48,26 @@ class ButtersPunishments(BaseModel, ApiObject):
         else:
             result = dict()
             result["butters_punishment"] = self.model_dump()
-            result["metadata"] = {
-                "total_results": total_results
-            }
-            result["metadata"] = {
-                "total_results": total_results
-            }
+            result["metadata"] = {"total_results": total_results}
+            result["metadata"] = {"total_results": total_results}
             return result
 
-    def __init__(self, db_object: ButtersPunishmentsDB, base_url: str = ""
-                ) -> "ButtersPunishments":
-            """
-            Initialize ButtersPunishments from a ButtersPunishmentsDB object.
+    def __init__(
+        self, db_object: ButtersPunishmentsDB, base_url: str = ""
+    ) -> "ButtersPunishments":
+        """
+        Initialize ButtersPunishments from a ButtersPunishmentsDB object.
 
-            Args:
-                db_object (ButtersPunishmentsDB): Database object to initialize from
-                base_url (str): Base URL for constructing episode link
-            Returns:
-                ButtersPunishments: Initialized ButtersPunishments instance
+        Args:
+            db_object (ButtersPunishmentsDB): Database object to initialize from
+            base_url (str): Base URL for constructing episode link
+        Returns:
+            ButtersPunishments: Initialized ButtersPunishments instance
 
-            """
-            data = {
-                "id": db_object.id,
-                "episode": base_url + f"api/episodes/{db_object.episode}",
-                "reason_of_punishment": db_object.reason_of_punishment,
-            }
-            super().__init__(**data)
+        """
+        data = {
+            "id": db_object.id,
+            "episode": base_url + f"api/episodes/{db_object.episode}",
+            "reason_of_punishment": db_object.reason_of_punishment,
+        }
+        super().__init__(**data)

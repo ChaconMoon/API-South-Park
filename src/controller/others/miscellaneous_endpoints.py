@@ -13,9 +13,11 @@ from src.controller.others.miscellaneous_controller import get_butters_punishmen
 
 router = APIRouter(tags=["Others"])
 
+
 @router.get("/api/butterspunishments/{id}")
-def show_butters_punishment(id: int, request: Request,
-                             metadata: bool = False) -> JSONResponse:
+def show_butters_punishment(
+    id: int, request: Request, metadata: bool = False
+) -> JSONResponse:
     """
     Retrieve a Butters' punishment entry by its unique ID.
 
@@ -34,17 +36,8 @@ def show_butters_punishment(id: int, request: Request,
 
     if "error" in response:
         if response["error"] == f"Butters' punishment with ID {id} not found.":
-            return JSONResponse(
-                status_code=404,
-                content=response
-            )
+            return JSONResponse(status_code=404, content=response)
         if response["error"] == "An error occurred while retrieving the punishment.":
-            return JSONResponse(
-                status_code=500,
-                content=response
-            )
+            return JSONResponse(status_code=500, content=response)
     else:
-        return JSONResponse(
-            status_code=200,
-            content=response
-        )
+        return JSONResponse(status_code=200, content=response)

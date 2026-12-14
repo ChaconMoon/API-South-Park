@@ -29,7 +29,4 @@ class FortniteCosmeticTypesDB(Base):
 
     id = Column(Integer, primary_key=True)
     type = Column(Text, nullable=False, unique=True)
-    cosmetics_with_type = relationship(
-        "FortniteCosmeticDB",
-        back_populates="type_ref"
-    )
+    cosmetics_with_type = relationship("FortniteCosmeticDB", back_populates="type_ref")

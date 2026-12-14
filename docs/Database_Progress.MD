@@ -20,15 +20,15 @@ This Markdown docemnts shows the progress of the data in the database:
 
 ## Families
 
-<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=54%20/%20??">
+<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=98%20/%20??">
 
 ## Characters
 
-<img src="https://progress-bar.xyz/22/?style=for-the-badge&width=200&title=410%20/%201856&progress_color=ff3300">
+<img src="https://progress-bar.xyz/60/?style=for-the-badge&width=200&title=1110%20/%201856">
 
 ## Episodes 
 
-<img src="https://progress-bar.xyz/99/?style=for-the-badge&width=200&title=324%20/%20324">
+<img src="https://progress-bar.xyz/100/?style=for-the-badge&width=200&title=337%20/%20337">
 
 ### Characters that starts with A
 
@@ -76,7 +76,7 @@ This Markdown docemnts shows the progress of the data in the database:
 
 ### Characters that starts with L
 
-<img src="https://progress-bar.xyz/14/?style=for-the-badge&width=200&title=10%20/%2069&progress_color=ff3300">
+<img src="https://progress-bar.xyz/90/?style=for-the-badge&width=200&title=62%20/%2069">
 
 ### Characters that starts with M
 

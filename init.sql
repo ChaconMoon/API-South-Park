@@ -961,7 +961,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 387	Brian ("Free Willzyx")	\N	\N	\N	\N	138	{/img/characters/show/Brian_Willzyx.png}	f
 388	Brian ("The Losing Edge")	\N	\N	\N	\N	130	{/img/characters/show/Brian_The_Losing_Edge.png}	f
 390	Brian Boyant	\N	\N	\N	\N	265	{/img/characters/show/Brian_Boyant.png}	f
-392	Brian Griffin	\N	\N	8	\N	142	{/img/characters/show/Brian_Griffin.png}	t
+392	Brian Griffin	96	\N	8	\N	142	{/img/characters/show/Brian_Griffin.png}	t
 393	Brian Jeffries	\N	\N	\N	\N	157	{/img/characters/show/Brian_Jeffries.png}	f
 394	Brian Thompson-Jarvis	\N	\N	\N	\N	141	{/img/characters/show/Brian_Thompson-Jarvis.png}	f
 398	Brobee	\N	\N	\N	\N	242	{/img/characters/show/Brobee.png}	f
@@ -1737,7 +1737,7 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1046	Kurt Loder	\N	May 5th	80	\N	51	{/img/characters/show/Kurt_Loder.png}	t
 1045	Kurt Fuller	\N	September 16th	72	{Jewish}	68	{/img/characters/show/Karl_Fuller.png}	t
 1044	Kurt Cobain Hologram	\N	February 20th	27	{Atheism}	257	{/img/characters/show/Kurt_Cobain.png}	f
-1048	Kylo Ren	\N	\N	\N	\N	199	{/img/characters/show/Kylo_Ren.png}	t
+1048	Kylo Ren	98	\N	\N	\N	199	{/img/characters/show/Kylo_Ren.png}	t
 1043	Ku Klux Klan	\N	\N	\N	\N	7	{/img/characters/show/Kkk.png}	t
 1042	Krypto the Superdog	\N	\N	\N	\N	323	{/img/characters/show/Krypto_Super_Dog.png}	t
 1041	Kristi Noem	\N	November 30th	54	\N	323	{/img/characters/show/Kristi_Noem.png}	t
@@ -1759,6 +1759,61 @@ COPY public.characters (id, name, family_id, birthday, age, religion, debut_epis
 1053	Destiny	\N	\N	\N	\N	335	{/img/characters/show/Destiny_Cow.png}	f
 1054	Dr Sandra Lee	\N	December 20th	55	\N	333	{/img/characters/show/Dr._Pimple_Popper.png}	t
 1055	Jasper	\N	\N	\N	\N	337	{/img/characters/show/Jasper_Firefighter.png}	f
+1056	Lady Gaga	\N	March 28th	40	{"Roman Catholic"}	257	{/img/characters/show/Lady_Gaga.png}	t
+1057	Lamond	\N	\N	\N	\N	61	{/img/characters/show/Lamond.png}	f
+1058	Lance Armstrong	\N	September 18th	55	{Atheist}	231	{/img/characters/show/Lance_Armstrong.png}	t
+1059	Lannie	\N	\N	9	\N	167	{/img/characters/show/Lannie.png}	f
+1060	Lao Tse	\N	\N	\N	{Taoism}	68	{/img/characters/show/Lao_Tse.png}	f
+1061	Large-Breasted Woman	\N	\N	\N	\N	170	{/img/characters/show/Large_Breasted_Woman.png}	f
+1062	Larry	\N	\N	\N	\N	106	{/img/characters/show/Larry_Grey_Dawn.png}	f
+1063	Larry	\N	\N	\N	\N	31	{/img/characters/show/Larry_Prehistoric_Ice_Man.png}	f
+1064	Larry King	\N	November 19th	87	{Agnostic}	98	{/img/characters/show/Larry_King.png}	t
+1065	Laughing Baby	\N	April 9th	2	\N	171	{/img/characters/show/Laughing_Baby.png}	t
+1066	Laura	\N	\N	\N	\N	132	{/img/characters/show/Laura.png}	f
+1067	Laura Bush	76	November 4th	80	{"United Methodist"}	68	{/img/characters/show/Laura_Bush.png}	t
+1068	Laura Jones	\N	\N	\N	\N	78	{/img/characters/show/Laura_Jones.png}	f
+1069	"Lava and You" Boys	\N	\N	\N	\N	3	{/img/characters/show/Lava_and_You_Boys.png}	f
+1070	Lava and You Narrator	\N	\N	\N	\N	3	{/img/characters/show/Lava_and_You_Narrator.png}	f
+1071	Legless Boy	\N	\N	\N	\N	232	{/img/characters/show/Legless_Boy.png}	f
+1072	Lemmiwinks	\N	\N	\N	\N	93	{/img/characters/show/Lemmiwinks.png}	f
+1073	LeBron James	\N	December 30th	41	\N	299	{/img/characters/show/LeBron_James.png}	t
+1074	Lena Dunham	\N	May 13th	40	\N	262	{/img/characters/show/Lena_Dunham.png}	t
+1075	Lennart Bedrager	\N	\N	\N	\N	270	{/img/characters/show/Lennart_Bedrager.png}	f
+1076	Leonard Maltin	\N	December 18th	75	{Judaism}	12	{/img/characters/show/Leonard_Maltin.png}	t
+1077	Leonardo DiCaprio	\N	November 11th	52	{Agnostic}	205	{/img/characters/show/Leonardo_DiCaprio.png}	t
+1078	Les Paul	\N	June 9th	94	{Judaism}	189	{/img/characters/show/Les_Paul.png}	t
+1079	Leslie	\N	\N	\N	\N	210	{/img/characters/show/Leslie.png}	f
+1080	Leslie ("Prehistoric Ice Man")	61	\N	\N	\N	31	{/img/characters/show/Leslie_Prehistoric_Ice_Man.png}	f
+1081	Leslie Meyers	93	\N	10	\N	136	{/img/characters/show/Leslie_Meyers.png}	f
+1082	Lester Holt	\N	March 8th	67	{"Church of Christ"}	270	{/img/characters/show/Lester_Holt.png}	t
+1083	Lexus Martin	\N	\N	9	\N	110	{/img/characters/show/Lexus_Martin.png}	f
+1084	Libby Perkins	\N	\N	\N	\N	113	{/img/characters/show/Libby_Perkins.png}	f
+1085	Lieutenant Dawson	\N	\N	\N	\N	102	{/img/characters/show/Lieutenant_Dawson.png}	f
+1086	Lieutenant Nelson	\N	\N	\N	\N	144	{/img/characters/show/Lieutenant_Nelson.png}	f
+1087	Kimberly Denise Jones	\N	July 11th	52	\N	115	{/img/characters/show/Lil_Kim.png}	t
+1088	Lil' Sheep	\N	\N	\N	\N	115	{/img/characters/show/Lil_Sheep.png}	f
+1089	Linda Cotner	94	\N	\N	\N	64	{/img/characters/show/Linda_Cotner.png}	f
+1090	Linda Triscotti	95	\N	\N	{"Roman Catholic"}	151	{/img/characters/show/Linda_Triscotti.png}	f
+1091	Lionel Barrymore	\N	April 28th	76	{"Roman Catholic"}	29	{/img/characters/show/Lionel_Barrymore.png}	t
+1092	Lisa Berger	\N	\N	9	\N	228	{/img/characters/show/Lisa_Berger.png}	f
+1093	Little Boy with Big Glasses	\N	\N	\N	\N	147	{/img/characters/show/Little_Boy_with_Big_Glasses.png}	f
+1094	Liza Minnelli	\N	March 12th	80	{Episcopalian}	82	{/img/characters/show/Liza_Minnelli.png}	t
+1095	Lizzy	\N	\N	9	{"Roman Catholic"}	36	{/img/characters/show/Lizzy.png}	f
+1096	Logger with Blue Overalls	\N	\N	\N	\N	32	{/img/characters/show/Logger_with_Blue_Overalls.png}	f
+1097	Logger with Blue Pants	\N	\N	\N	\N	118	{/img/characters/show/Logger_with_Blue_Pants.png}	f
+1098	Logger with Brown Coat	\N	\N	\N	\N	32	{/img/characters/show/Logger_with_Brown_Coat.png}	f
+1099	Lois Griffin	96	\N	43	{"Roman Catholic"}	142	{/img/characters/show/Lois_Griffin.png}	t
+1100	Lola Paxton	97	\N	10	\N	42	{/img/characters/show/Lola.png}	f
+1101	Lolly the Candy Man	\N	\N	\N	\N	91	{/img/characters/show/Lolly_the_Candy_Man.png}	f
+1102	Lonelygirl15	\N	April 26th	39	\N	171	{/img/characters/show/Lonelygirl15.png}	t
+1103	Loogie	\N	\N	10	\N	49	{/img/characters/show/Loogie.png}	t
+1104	Louis C.K.	\N	September 12th	59	{Catholic}	211	{/img/characters/show/Louis_C_K.png}	t
+1105	Lucy Harris	\N	May 1st	44	\N	108	{/img/characters/show/Lucy_Harris.png}	t
+1106	Lucy van Pelt	\N	\N	\N	\N	65	{/img/characters/show/Lucy_van_Pelt.png}	t
+1107	Luiz Inácio Lula da Silva	\N	October 27th	81	{"Roman Catholic"}	187	{/img/characters/show/Luiz_Inacio_Lula_da_Silva.png}	t
+1108	Luke Covina	\N	\N	9	\N	230	{/img/characters/show/Luke_Covina.png}	f
+1109	Luke Skywalker	98	\N	\N	{Jedi}	163	{/img/characters/show/Luke_Skywalker.png}	t
+1110	Airport Girl ("Mysterion Rises")	93	\N	\N	\N	207	{/img/characters/show/Airport_Girl_Blonde.png,/img/characters/show/Airport_Girl_Brunette.png}	f
 \.
 
 
@@ -2560,6 +2615,12 @@ COPY public.families (id, name, images) FROM stdin;
 90	The Foleys	{"img/families/The Foleys.png"}
 91	The Turners	{img/families/Tommy_Sally_Family.png}
 92	The Drodys	{img/families/The_Drodys.png}
+93	The Meyers	{img/families/The_Meyers.png}
+94	The Cotners	{img/families/The_Cotners.png}
+95	The Triscottis	{img/families/The_Triscottis.png}
+96	The Griffins	{img/families/The_Griffins.png}
+97	The Paxtons	{img/families/The_Paxtons.png}
+98	Skywalker-Solo Family	{img/families/No_Family_Placeholder.png}
 \.
 
 
@@ -2933,7 +2994,7 @@ SELECT pg_catalog.setval('public.albums_id_seq', 6, true);
 -- Name: characters_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.characters_id_seq', 266, true);
+SELECT pg_catalog.setval('public.characters_id_seq', 1110, true);
 
 
 --

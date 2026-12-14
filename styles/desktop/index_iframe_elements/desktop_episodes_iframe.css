@@ -19,6 +19,9 @@
 
         .episode_image {
                 width: 40vw;
+                aspect-ratio: 16 / 9;
+                height: auto;
+                display: block;
                 border-radius: 8px;
         }
 

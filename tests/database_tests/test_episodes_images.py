@@ -39,9 +39,10 @@ def test_if_exists_image_in_episode():
             f"{os.getenv('TESTING_SOUTH_PARK_API_URL')}/api/episodes/{i}", timeout=5
         ).json()["episode_thumbnail"]
 
-        logging.info(f"Testing: {episode_thumbnail_url+"?size=small"}")
+        logging.info(f"Testing: {episode_thumbnail_url + '?size=small'}")
 
-        episode_thumbnail_request = requests.get(episode_thumbnail_url+"?size=small",
-                                                  timeout=5)
+        episode_thumbnail_request = requests.get(
+            episode_thumbnail_url + "?size=small", timeout=5
+        )
         if episode_thumbnail_request.status_code != 200:
             raise requests.RequestException(f"Image of episode {i} not found")
