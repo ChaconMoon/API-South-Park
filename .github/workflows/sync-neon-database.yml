@@ -1,4 +1,4 @@
-name: Sync Railway PostgreSQL Database
+name: Sync Neon PostgreSQL Database
 
 on:
   push:
@@ -9,13 +9,13 @@ on:
   workflow_dispatch:
     inputs:
       dry_run_only:
-        description: "Validate init.sql in ephemeral PostgreSQL 18 without updating Railway"
+        description: "Validate init.sql in ephemeral PostgreSQL 18 without updating Neon"
         required: false
         type: boolean
         default: false
 
 concurrency:
-  group: railway-database-sync
+  group: neon-database-sync
   cancel-in-progress: false
 
 permissions:
@@ -96,8 +96,8 @@ jobs:
           END $$;
           SQL
 
-  update-railway-database:
-    name: Backup & Update Railway PostgreSQL
+  update-neon-database:
+    name: Backup & Update Neon PostgreSQL
     needs: validate-init-sql
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run_only == true) }}
     runs-on: ubuntu-latest
@@ -111,11 +111,11 @@ jobs:
           SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
         run: |
           if [ -z "$SOUTHPARK_DATABASE_URL" ]; then
-            echo "::error::GitHub Secret SOUTHPARK_DATABASE_URL is not configured. Set it to Railway's public PostgreSQL URL (DATABASE_PUBLIC_URL)."
+            echo "::error::GitHub Secret SOUTHPARK_DATABASE_URL is not configured. Set it to Neon's unpooled PostgreSQL URL."
             exit 1
           fi
 
-      - name: Take pre-update backup from Railway PostgreSQL
+      - name: Take pre-update backup from Neon PostgreSQL
         env:
           SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
         run: |
@@ -124,22 +124,22 @@ jobs:
             -e DATABASE_URL="$SOUTHPARK_DATABASE_URL" \
             postgres:18 \
             sh -c 'pg_dump "$DATABASE_URL" --clean --if-exists --no-owner --no-acl' \
-            > railway_pre_update_backup.sql
+            > neon_pre_update_backup.sql
 
-          if [ ! -s railway_pre_update_backup.sql ]; then
-            echo "::error::Pre-update backup is empty. Aborting Railway database update."
+          if [ ! -s neon_pre_update_backup.sql ]; then
+            echo "::error::Pre-update backup is empty. Aborting Neon database update."
             exit 1
           fi
-          ls -lh railway_pre_update_backup.sql
+          ls -lh neon_pre_update_backup.sql
 
       - name: Upload pre-update backup artifact
         uses: actions/upload-artifact@v4
         with:
-          name: railway-db-backup-${{ github.run_id }}
-          path: railway_pre_update_backup.sql
+          name: neon-db-backup-${{ github.run_id }}
+          path: neon_pre_update_backup.sql
           retention-days: 30
 
-      - name: Apply init.sql to Railway PostgreSQL (single transaction)
+      - name: Apply init.sql to Neon PostgreSQL (single transaction)
         env:
           SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
         run: |
@@ -150,7 +150,7 @@ jobs:
             sh -c 'psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction' \
             < init.sql
 
-      - name: Verify Railway PostgreSQL table row counts
+      - name: Verify Neon PostgreSQL table row counts
         env:
           SOUTHPARK_DATABASE_URL: ${{ secrets.SOUTHPARK_DATABASE_URL }}
         run: |
@@ -169,7 +169,7 @@ jobs:
             SELECT COUNT(*) INTO c_episodes FROM episodes;
             SELECT COUNT(*) INTO c_kenny_deaths FROM kenny_deaths;
 
-            RAISE NOTICE 'Railway post-update counts -> characters: %, episodes: %, kenny_deaths: %',
+            RAISE NOTICE 'Neon post-update counts -> characters: %, episodes: %, kenny_deaths: %',
               c_characters, c_episodes, c_kenny_deaths;
 
             IF c_characters < 540 THEN RAISE EXCEPTION 'characters count too low: %', c_characters; END IF;
@@ -178,8 +178,8 @@ jobs:
           END $$;
           SQL
 
-      - name: Verify live Railway API health endpoint
+      - name: Verify live Vercel API health endpoint
         run: |
-          RESPONSE=$(curl -fsS --retry 3 --retry-delay 5 "https://api-south-park-production.up.railway.app/api/")
+          RESPONSE=$(curl -fsS --retry 3 --retry-delay 5 "https://api-south-park.vercel.app/api/")
           echo "Health response: $RESPONSE"
           echo "$RESPONSE" | grep -q '"status":"connected"'
