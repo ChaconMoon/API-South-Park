@@ -1,60 +1,56 @@
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
+        <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/styles/global/global_not_found_styles.css?v=1.1">
         <link rel="stylesheet" href="/styles/global/global_website_fonts.css?v=1.1">
-        <link rel="stylesheet" href="/styles/desktop/desktop_not_found_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/desktop/global_desktop_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/tablet/global_tablet_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/tablet/tablet_not_found_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/mobile/global_mobile_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/mobile/mobile_not_found_styles.css?v=1.1">
-        <link rel="stylesheet" href="/styles/small_mobiles/global_small_mobiles_styles.css?v=1.2">
-        <link rel="stylesheet" href="/styles/small_mobiles/small_mobile_not_found.styles.css?v=1.1">
-        <script src="./javascript/main.js"></script>
-        <title>
-                South Park API (Develop Version)
-        </title>
-        <nav class="navegation_menu">
-                <a href="/" class="menu_logo">
-                        <img id="logo" src="/img/website/logo.png" alt="logo">
-                </a>
-                <a href="#" class="menu_item">About</a>
-                <a href="/api/redoc" class="menu_item">Docs</a>
-                <a href="#" class="menu_item">Status</a>
-        </nav>
+        <link rel="stylesheet" href="/styles/global/global_index_styles.css?v=3.2">
+        <link rel="stylesheet" href="/styles/desktop/desktop_index_styles.css?v=2.5">
+        <link rel="stylesheet" href="/styles/global/global_not_found_theme.css?v=2.2">
+        <title>404 Not Found · South Park API</title>
 </head>
 
 <body>
-        <div>
-                <div id="Not_Found_Block" class="section_grid_container">
-                        {{image_404 | safe}}
-                        <p class="Subtitle_404">Oh my God you kill this website</p>
-                        <p class="Subtitle_404">You bastard</p>
-                        <p class="Index_Header">Return to the website: </p>
-                        <ul>
-                                <li>
-                                        <a href="/">&#8594; Index</a>
-                                </li>
-                                <li>
-                                        <a href="/blog/1">&#8594; Dev Blog</a>
-                                </li>
-                        </ul>
+        <nav class="navegation_menu">
+                <a href="/" class="menu_logo">
+                        <img id="logo" src="/img/website/logo%20horizontal.svg" alt="South Park API Logo">
+                </a>
+                <div class="nav_links_group">
+                        <a href="/" class="menu_item">Index</a>
+                        <a href="/blog/1" class="menu_item">Dev Blog</a>
+                        <a href="/changelog/" class="menu_item">Changelog</a>
+                        <a href="/api/redoc" class="menu_item">Docs</a>
                 </div>
-        </div>
+        </nav>
 
+        <main class="not_found_wrapper">
+                <div id="Not_Found_Block" class="section_grid_container">
+                        <div class="not_found_media">
+                                {{image_404 | safe}}
+                        </div>
+                        <h1 class="not_found_title">Oh my God, you killed this website!</h1>
+                        <p class="Subtitle_404">You bastard!</p>
+                        <p class="Index_Header">Where do you want to go next?</p>
+                        <div class="not_found_actions">
+                                <a href="/" class="not_found_btn primary">&#8592; Back to Index</a>
+                                <a href="/blog/1" class="not_found_btn">Dev Blog</a>
+                                <a href="/changelog/" class="not_found_btn">Changelog</a>
+                                <a href="/api/redoc" class="not_found_btn">API Docs</a>
+                        </div>
+                </div>
+        </main>
+
+        <footer>
+                <div id="footer_what_is_this">
+                        <h1>What is this?</h1>
+                        <p>
+                                This project is a RESTful API made with FastAPI connected to a database that contains a complete
+                                collection of information about the TV Show South Park.
+                        </p>
+                </div>
+                {{footer | safe}}
+        </footer>
 </body>
-<footer>
-        <div id="footer_what_is_this">
-                <h1>What is this?</h1>
-                <p>
-                        his project is a RESTful API made with FastAPI connected to a database that contains a complete
-                        collection of information about the TV Show South Park
-                </p>
-        </div>
-        {{footer | safe}}
-</footer>
 
 </html>

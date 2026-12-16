@@ -1,0 +1,113 @@
+/**
+        CSS File Written By Carlos Chacón
+
+        Paper-Cut Dark Theme for 404 Not Found Page
+**/
+
+.not_found_wrapper {
+        max-width: 780px;
+        margin: 3rem auto 4.5rem;
+        padding: 0 1.5rem;
+}
+
+#Not_Found_Block {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-ink);
+        border-top: 6px solid var(--kenny-color);
+        border-radius: 6px;
+        padding: 2.5rem 2.25rem;
+        text-align: center;
+        box-shadow: 6px 6px 0 var(--border-ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.85rem;
+}
+
+.not_found_media {
+        padding: 0.5rem;
+        background-color: var(--bg-primary);
+        border: 2px solid var(--border-ink);
+        box-shadow: 4px 4px 0 var(--border-ink);
+        border-radius: 6px;
+        margin-bottom: 0.5rem;
+}
+
+#Not_Found_Image {
+        display: block;
+        max-width: 100%;
+        max-height: 290px;
+        width: auto;
+        height: auto;
+        border-radius: 4px;
+}
+
+.not_found_title {
+        font-family: "Waffle-Soft", "OpenSans-Bold", sans-serif;
+        font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+        color: var(--text-primary);
+        text-shadow: 2px 2px 0 var(--border-ink);
+        line-height: 1.18;
+}
+
+.Subtitle_404 {
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.1rem;
+        color: var(--kenny-color);
+}
+
+.Index_Header {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+}
+
+.not_found_actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 0.25rem;
+}
+
+.not_found_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.58rem 1.2rem;
+        background-color: var(--bg-elevated);
+        border: 2px solid var(--border-ink);
+        box-shadow: 3px 3px 0 var(--border-ink);
+        border-radius: 6px;
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.92rem;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.not_found_btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--border-ink);
+        background-color: #2b3547;
+}
+
+.not_found_btn:active {
+        transform: translate(1px, 1px);
+        box-shadow: 2px 2px 0 var(--border-ink);
+}
+
+.not_found_btn.primary {
+        background-color: var(--kenny-color);
+        color: #0b0d11;
+}
+
+.not_found_btn.primary:hover {
+        background-color: #ff7a33;
+}
+
+@media screen and (max-width: 600px) {
+        #Not_Found_Block {
+                padding: 1.75rem 1.25rem;
+        }
+}

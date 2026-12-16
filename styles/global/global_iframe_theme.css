@@ -1,0 +1,110 @@
+/**
+        Shared Dark Theme for Index Iframes (Proposal 1: Night in South Park)
+**/
+
+:root {
+        --bg-primary: #11151d;
+        --bg-surface: #1a202c;
+        --bg-elevated: #232b3a;
+        --border-ink: #080a0e;
+        --border-subtle: #2e3748;
+        --text-primary: #f0f4f8;
+        --text-secondary: #9aa5b4;
+        --accent-stan: #3b82f6;
+}
+
+html,
+body {
+        background-color: var(--bg-surface) !important;
+        color: var(--text-primary) !important;
+        font-family: "OpenSans-Regular", system-ui, -apple-system, sans-serif;
+}
+
+.section_grid_container {
+        background-color: var(--bg-surface) !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        padding: 18px !important;
+}
+
+.character_card_link,
+.episode_card_link,
+.song_card_link,
+.album_card_link,
+.family_card_link,
+.game_card_link,
+.special_card_link,
+.alter_ego_link,
+.character_card_link:hover,
+.episode_card_link:hover,
+.song_card_link:hover,
+.album_card_link:hover,
+.family_card_link:hover,
+.game_card_link:hover,
+.special_card_link:hover,
+.alter_ego_link:hover {
+        color: var(--text-primary) !important;
+        text-decoration: none;
+        border: none !important;
+        box-shadow: none !important;
+}
+
+.character_card,
+.episode_card,
+.song_card,
+.album_card,
+.family_card,
+.game_card,
+.special_card,
+.alter_ego_container {
+        background-color: var(--bg-elevated) !important;
+        border: 2px solid var(--border-ink) !important;
+        border-radius: 6px !important;
+        color: var(--text-primary) !important;
+        box-shadow: 4px 4px 0 var(--border-ink) !important;
+        overflow: hidden;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.character_card:hover,
+.episode_card:hover,
+.song_card:hover,
+.album_card:hover,
+.family_card:hover,
+.game_card:hover,
+.special_card:hover,
+.alter_ego_container:hover {
+        border-color: var(--accent-stan) !important;
+        background-color: #293345 !important;
+        box-shadow: 6px 6px 0 var(--border-ink) !important;
+        transform: translate(-2px, -2px);
+}
+
+.character_name,
+.episode_name,
+.song_name,
+.album_name,
+.album_name_in_song_menu,
+.family_name,
+.game_name,
+.special_name,
+.alter_ego_name {
+        color: var(--text-primary) !important;
+}
+
+.character_description,
+.episode_description,
+.episode_description_text,
+.episode_release,
+.episode_number,
+.episode_status,
+.album_release,
+.family_number,
+.family_member,
+.game_release_date,
+.release_date,
+.special_description {
+        color: var(--text-secondary) !important;
+}

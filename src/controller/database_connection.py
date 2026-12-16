@@ -24,7 +24,7 @@ def get_database_connection():
     Initialize and return a database connection with pooling configuration.
 
     Creates a new connection if none exists, using environment variables for
-    connection parameters.
+    connection parameters. Uses smaller, short-lived pooling on Vercel serverless.
 
     Returns:
         SQLAlchemy Engine: Configured database connection engine
@@ -43,11 +43,18 @@ def get_database_connection():
     if _connection:
         return _connection
 
+    database_url = (
+        os.getenv("SOUTHPARK_DATABASE_URL")
+        or os.getenv("DATABASE_URL")
+        or os.getenv("POSTGRES_URL")
+    )
+    is_serverless = bool(os.getenv("VERCEL"))
+
     _connection = create_engine(
-        os.getenv("SOUTHPARK_DATABASE_URL"),
-        pool_size=5,
-        max_overflow=10,
-        pool_recycle=3600,
+        database_url,
+        pool_size=2 if is_serverless else 5,
+        max_overflow=3 if is_serverless else 10,
+        pool_recycle=300 if is_serverless else 3600,
         pool_pre_ping=True,
         pool_timeout=30,
     )

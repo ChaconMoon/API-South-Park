@@ -1,32 +1,511 @@
 /**
         CSS File Written By Carlos Chacón
-        
-        Give Style to the Global elements in the Website Index
+
+        "Night in South Park — Paper Cut" Theme (Global Index Styles)
 **/
+
+:root {
+        --bg-primary: #11151d;
+        --bg-surface: #1a202c;
+        --bg-elevated: #232b3a;
+        --border-ink: #080a0e;
+        --border-subtle: #2e3748;
+        --text-primary: #f0f4f8;
+        --text-secondary: #9aa5b4;
+
+        /* South Park Boys Accent Palette */
+        --stan-color: #3b82f6;
+        --kyle-color: #5ac829;
+        --cartman-color: #dc2444;
+        --kenny-color: #fa6617;
+}
+
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+}
+
+html,
+body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: "OpenSans-Regular", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        min-height: 100vh;
+}
+
+/* Navbar */
+nav.navegation_menu {
+        background-color: var(--bg-surface);
+        border-bottom: 2px solid var(--border-ink);
+        box-shadow: 0 4px 0 rgba(8, 10, 14, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        height: 62px;
+        width: 100%;
+}
+
+.nav_links_group {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+}
+
+a.menu_logo {
+        background-color: transparent;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        width: auto;
+        height: 100%;
+}
+
+#logo {
+        height: 74%;
+        width: auto;
+        display: block;
+}
+
+a.menu_item {
+        background-color: transparent;
+        color: var(--text-secondary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.92rem;
+        text-decoration: none;
+        padding: 0.38rem 0.75rem;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+a.menu_item:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-elevated);
+        border-color: var(--border-ink);
+}
+
+/* Hero Section with Colorado Mountain Paper-Cut Silhouette */
+.hero_section {
+        position: relative;
+        width: 100%;
+        padding: 3rem 1.5rem 3.5rem;
+        text-align: center;
+        background-color: #131822;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpolygon fill='%231a2130' points='0,160 0,110 150,42 310,120 480,28 670,115 840,36 1020,108 1210,22 1360,96 1440,68 1440,160'/%3E%3Cpolygon fill='%23232c3f' points='150,42 120,66 142,63 155,72 178,60'/%3E%3Cpolygon fill='%2329344a' points='480,28 446,58 470,54 486,65 514,52'/%3E%3Cpolygon fill='%2329344a' points='840,36 808,62 832,59 845,68 872,56'/%3E%3Cpolygon fill='%2329344a' points='1210,22 1175,52 1200,48 1215,59 1244,46'/%3E%3Cpolygon fill='%2311151d' points='0,160 0,132 190,88 380,136 590,94 770,140 960,86 1160,138 1340,95 1440,124 1440,160'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: bottom center;
+        background-size: 100% 135px;
+        border-bottom: 2px solid var(--border-ink);
+        margin-bottom: 2.25rem;
+}
+
+.hero_inner {
+        max-width: 1020px;
+        margin: 0 auto;
+}
+
+#version_text {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background-color: var(--kenny-color);
+        border: 2px solid var(--border-ink);
+        box-shadow: 3px 3px 0 var(--border-ink);
+        color: #0b0d11;
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.84rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 0 0 1.25rem;
+        width: auto;
+        line-height: 1.4;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#version_text:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--border-ink);
+}
+
+#version_text br {
+        display: none;
+}
+
+h1.main_title {
+        font-family: "Waffle-Soft", "OpenSans-Bold", sans-serif;
+        font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+        color: var(--text-primary);
+        text-shadow: 3px 3px 0 var(--border-ink);
+        margin: 0 auto 0.85rem;
+        letter-spacing: 0.5px;
+        line-height: 1.12;
+}
+
+h3.developer {
+        font-family: "OpenSans-Regular", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 400;
+        color: var(--text-secondary);
+        max-width: 680px;
+        margin: 0 auto 2rem;
+}
+
+/* 4 Main Character-Accent Paper-Cut Action Cards */
+div.web_menu {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 1rem;
+        max-width: 860px;
+        margin: 0 auto;
+}
+
+a.menu_link {
+        text-decoration: none;
+}
+
+div.menu_button {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-ink);
+        border-top-width: 6px;
+        border-radius: 6px;
+        box-shadow: 4px 4px 0 var(--border-ink);
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.02rem;
+        padding: 0.95rem 1.2rem;
+        text-align: center;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+div.menu_button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--border-ink);
+        background-color: var(--bg-elevated);
+}
+
+div.menu_button:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--border-ink);
+}
+
 #menu_button_1 {
-        background-color: #a0665a;
+        border-top-color: var(--stan-color);
 }
 
 #menu_button_2 {
-        background-color: #5ac829;
+        border-top-color: var(--kyle-color);
 }
 
 #menu_button_3 {
-        background-color: #dc2444;
+        border-top-color: var(--cartman-color);
 }
 
 #menu_button_4 {
-        background-color: #fa6617;
+        border-top-color: var(--kenny-color);
 }
 
 .internal_button {
         cursor: pointer;
 }
 
-.footer_link {
-        color: blue;
+/* Explorer Submenu Paper-Cut Tabs */
+div.change_submenu_buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.65rem;
+        max-width: 1100px;
+        margin: 0 auto 1.5rem;
+        padding: 0 1rem;
 }
 
-* {
+div.submenu_button {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-ink);
+        box-shadow: 3px 3px 0 var(--border-ink);
+        border-radius: 6px;
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.88rem;
+        padding: 0.5rem 1.1rem;
+        width: auto;
+        height: auto;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+div.submenu_button:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--border-ink);
+        background-color: var(--stan-color);
+        color: #ffffff;
+}
+
+/* Iframe Explorer Container */
+#iframe_container {
+        width: 94%;
+        max-width: 1520px;
+        margin: 0 auto 3rem;
+        padding: 0 1rem;
+}
+
+#iframe_card_container {
+        display: block;
+        width: 100%;
+        border: 2px solid var(--border-ink);
+        box-shadow: 6px 6px 0 var(--border-ink);
+        border-radius: 8px;
+        background-color: var(--bg-surface);
+}
+
+#loading_bar {
+        display: block;
+        margin: 3rem auto;
+        width: 180px;
+        border-radius: 8px;
+}
+
+/* Try It Collapsible Console */
+.try_section {
+        max-width: 1000px;
+        margin: 0 auto 4rem;
+        padding: 0 1.5rem;
+}
+
+#try_example {
+        font-family: "Waffle-Soft", "OpenSans-Bold", sans-serif;
+        font-size: 2rem;
+        color: var(--text-primary);
+        text-shadow: 2px 2px 0 var(--border-ink);
+        text-align: center;
+        margin-bottom: 1rem;
+}
+
+.terminal_window {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-ink);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 6px 6px 0 var(--border-ink);
+}
+
+.terminal_header {
+        background-color: var(--bg-elevated);
+        padding: 0.75rem 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.85rem;
+        border-bottom: 2px solid var(--border-ink);
+}
+
+.console_label {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--kenny-color);
+        background-color: #11151d;
+        border: 2px solid var(--border-ink);
+        padding: 0.25rem 0.55rem;
+        border-radius: 4px;
+        flex-shrink: 0;
+}
+
+.request_bar {
+        display: flex;
+        align-items: center;
+        flex: 1 1 280px;
+        background-color: var(--bg-primary);
+        border: 2px solid var(--border-ink);
+        border-radius: 6px;
+        overflow: hidden;
+}
+
+.method_badge {
+        background-color: var(--stan-color);
+        color: #ffffff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.45rem 0.7rem;
+        letter-spacing: 0.04em;
+        border-right: 2px solid var(--border-ink);
+        flex-shrink: 0;
+}
+
+#custom_endpoint_input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--text-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.88rem;
+        padding: 0.45rem 0.75rem;
+}
+
+#send_request_btn {
+        background-color: var(--kyle-color);
+        color: #0b0d11;
+        border: none;
+        border-left: 2px solid var(--border-ink);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.85rem;
+        padding: 0.48rem 1rem;
+        cursor: pointer;
+        transition: filter 0.15s ease;
+}
+
+#send_request_btn:hover {
+        filter: brightness(1.08);
+}
+
+.status_badge {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.28rem 0.65rem;
+        border: 2px solid var(--border-ink);
+        border-radius: 5px;
+        background-color: var(--kyle-color);
+        color: #0b0d11;
+        flex-shrink: 0;
+}
+
+.status_badge.error {
+        background-color: var(--cartman-color);
+        color: #ffffff;
+}
+
+.status_badge.loading {
+        background-color: var(--kenny-color);
+        color: #0b0d11;
+}
+
+.terminal_summary {
+        padding: 0.6rem 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+        background-color: var(--bg-surface);
+}
+
+.terminal_summary::-webkit-details-marker {
+        display: none;
+}
+
+.terminal_details[open] .terminal_summary {
+        border-bottom: 2px solid var(--border-ink);
+}
+
+.terminal_toggle::before {
+        content: "Show JSON ▾";
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 0.82rem;
+        color: var(--text-primary);
+}
+
+.terminal_details[open] .terminal_toggle::before {
+        content: "Hide JSON ▴";
+}
+
+.preset_hint {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+}
+
+.preset_btn {
+        background-color: var(--bg-elevated);
+        border: 2px solid var(--border-ink);
+        color: var(--text-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.74rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+}
+
+.preset_btn:hover {
+        background-color: var(--stan-color);
+        color: #ffffff;
+}
+
+.try_section pre {
+        background-color: #11151d;
+        border: none;
+        border-radius: 0;
+        padding: 1.25rem 1.5rem;
+        overflow-x: auto;
+        max-height: 460px;
         margin: 0;
+}
+
+#json_response {
+        background-color: transparent;
+        color: #8cc4ff;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        display: block;
+        width: 100%;
+}
+
+/* Footer */
+footer {
+        background-color: var(--bg-surface);
+        border-top: 2px solid var(--border-ink);
+        color: var(--text-secondary);
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 3rem;
+        border-radius: 0;
+        text-align: left;
+}
+
+footer h1 {
+        color: var(--text-primary);
+        font-family: "OpenSans-Bold", sans-serif;
+        font-size: 1.2rem;
+        margin-bottom: 0.6rem;
+}
+
+footer p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+}
+
+#footer_what_is_this,
+#licence {
+        max-width: 440px;
+        width: 100%;
+}
+
+.footer_link {
+        color: var(--stan-color);
+        text-decoration: none;
+}
+
+.footer_link:hover {
+        text-decoration: underline;
 }
